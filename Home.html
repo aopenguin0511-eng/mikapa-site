@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>未完成パズル 非公式ファンページ（@HinanoAo） | HOME</title>
+  <meta name="description" content="「未完成は、可能性。」女性アイドルグループ未完成パズル（ミカンセイパズル）の非公式ファンページ。コール表・Live Archive・未完成パズル大百科・メンバー紹介・ミニゲーム集・日記/レポ（note）をまとめています。" />
+
+  <!-- OGP（SNSシェア用） -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="未完成パズル 非公式ファンページ" />
+  <meta property="og:description" content="コール表やLive Archive、未完成パズル大百科、メンバー紹介、ミニゲーム集など、現場がもっと楽しくなる非公式応援サイト。" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <style>
+    :root {
+      --bg: #f7f8fc;
+      --surface: #ffffff;
+      --ink: #171923;
+      --muted: #5a6275;
+      --line: #e5e8f0;
+      --accent: #3b5bdb;
+      --accent-soft: #eef2ff;
+      --pop-yellow: #ffff60;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow: 0 10px 30px rgba(23, 25, 35, 0.06);
+      --nav-height: 64px;
+      --bottom-nav-height: 68px;
+
+      /* メンバーカラー（7名） */
+      --c-red: #e03131;
+      --c-pink: #f06595;
+      --c-yellow: #eab308;
+      --c-orange: #fd7e14;
+      --c-green: #2f9e44;
+      --c-purple: #7950f2;
+      --c-cyan: #22b8cf;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+    .unofficial-bar {
+      background: #171923;
+      color: #f1f3f5;
+      font-size: 11px;
+      text-align: center;
+      padding: 6px 12px;
+      letter-spacing: 0.02em;
+      line-height: 1.4;
+    }
+    .unofficial-bar a {
+      color: var(--pop-yellow);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .topbar { position: sticky; top: 0; z-index: 30; height: var(--nav-height); background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .topbar-inner { max-width: 1080px; height: 100%; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.02em; flex-shrink: 0; }
+    .brand-badge { font-size: 11px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 999px; }
+    .pc-nav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+    .nav-btn { padding: 7px 12px; border-radius: 999px; font-size: 13.5px; font-weight: 600; color: var(--muted); white-space: nowrap; transition: background 0.18s ease, color 0.18s ease; }
+    .nav-btn:hover, .nav-btn.is-active { background: var(--accent-soft); color: var(--accent); }
+    .menu-toggle { display: none; width: 42px; height: 42px; border-radius: 10px; align-items: center; justify-content: center; border: 1px solid var(--line); background: var(--surface); font-size: 18px; }
+
+    .owner-float-wrap {
+      max-width: 1080px;
+      margin: 12px auto 0;
+      padding: 0 20px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .owner-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #dbe4ff;
+      box-shadow: 0 6px 18px rgba(23, 25, 35, 0.06);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .owner-pill:hover { transform: translateY(-1px); border-color: var(--accent); background: #f8faff; }
+    .owner-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pop-yellow); box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.35); flex-shrink: 0; }
+    .owner-pill-handle { color: var(--accent); font-weight: 800; }
+    .owner-pill-tag { font-size: 10px; font-weight: 800; color: var(--muted); background: #f1f3f9; padding: 2px 7px; border-radius: 999px; }
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 16px 20px 104px; }
+    .hero { position: relative; overflow: hidden; background: linear-gradient(135deg, #ffffff 0%, #f1f4ff 55%, #fff6f9 100%); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 40px 32px; box-shadow: var(--shadow); }
+    .hero-bg-puzzle { position: absolute; inset: 0; pointer-events: none; opacity: 0.22; }
+    .piece-float { transform-box: fill-box; transform-origin: center; animation: floatPiece 7s ease-in-out infinite; }
+    .piece-float:nth-child(2) { animation-delay: -1.0s; }
+    .piece-float:nth-child(3) { animation-delay: -2.0s; }
+    .piece-float:nth-child(4) { animation-delay: -3.0s; }
+    .piece-float:nth-child(5) { animation-delay: -4.0s; }
+    .piece-float:nth-child(6) { animation-delay: -5.0s; }
+    .piece-float:nth-child(7) { animation-delay: -6.0s; }
+    @keyframes floatPiece { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-10px) rotate(4deg); } }
+    .hero-content { position: relative; z-index: 1; max-width: 680px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: var(--accent); background: var(--surface); border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; margin-bottom: 14px; }
+    .hero h1 { margin: 0 0 10px; font-size: clamp(28px, 5vw, 44px); line-height: 1.2; letter-spacing: -0.02em; }
+    .catchcopy { margin: 0 0 16px; font-size: clamp(16px, 2.4vw, 20px); font-weight: 700; color: #2b3044; }
+    .hero p { margin: 0 0 22px; color: var(--muted); font-size: 15px; }
+    .color-dots { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 0; }
+    .color-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #ffffff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08); }
+
+    .section { margin-top: 36px; }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .section-title { margin: 0; font-size: 20px; font-weight: 800; }
+    .section-sub { margin: 0; font-size: 13px; color: var(--muted); }
+    .hub-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .hub-card { text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 20px; display: flex; flex-direction: column; gap: 8px; transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease; }
+    .hub-card:hover { transform: translateY(-2px); border-color: #c5d0fa; box-shadow: var(--shadow); }
+    .hub-card.is-featured,
+    .hub-card.is-note,
+    .hub-card.is-encyclopedia { border-color: #bac8ff; background: linear-gradient(180deg, #ffffff 0%, #f5f7ff 100%); }
+    .hub-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .hub-icon { font-size: 22px; }
+    .status-pill { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #ecfdf3; color: #15803d; }
+    .status-pill.is-live,
+    .status-pill.is-book { background: #eef2ff; color: #3b5bdb; }
+    .status-pill.is-ext { background: #fff4e6; color: #d9480f; }
+    .hub-title { font-size: 16px; font-weight: 800; }
+    .hub-desc { font-size: 13px; color: var(--muted); }
+
+    /* note 最新投稿セクション */
+    .note-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 20px 22px; box-shadow: var(--shadow); }
+    .note-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .note-item a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 16px; border-radius: 12px; border: 1px solid var(--line); background: #fafbfe; transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease; }
+    .note-item a:hover { background: var(--accent-soft); border-color: #c5d0fa; transform: translateX(2px); }
+    .note-item-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .note-item-title { font-size: 14px; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .note-item-date { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .note-item-arrow { flex-shrink: 0; font-size: 13px; font-weight: 800; color: var(--accent); }
+    .note-status { font-size: 13px; color: var(--muted); padding: 8px 4px; }
+    .note-skeleton { height: 56px; border-radius: 12px; background: linear-gradient(90deg, #f1f3f9 25%, #e5e8f0 50%, #f1f3f9 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite; }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+    .info-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 22px; }
+    .point-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+    .point-item { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; }
+    .point-badge { flex-shrink: 0; width: 28px; height: 28px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; }
+    .point-title { font-weight: 800; margin-bottom: 2px; }
+    .point-desc { color: var(--muted); font-size: 13px; }
+    .tag-box { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .hashtag-chip { display: inline-flex; align-items: center; justify-content: space-between; width: 100%; padding: 12px 14px; border-radius: 12px; background: #f5f7ff; border: 1px dashed #91a7ff; color: var(--accent); font-weight: 800; font-size: 15px; }
+    .copy-feedback { font-size: 12px; color: #15803d; font-weight: 700; min-height: 18px; }
+    .link-stack { display: grid; gap: 10px; }
+    .ext-link { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--line); background: #fafbfe; font-size: 14px; font-weight: 700; }
+    .ext-link:hover { background: var(--accent-soft); border-color: #c5d0fa; color: var(--accent); }
+
+    .footer { margin-top: 44px; padding: 24px 20px; border-top: 1px solid var(--line); background: var(--surface); text-align: center; font-size: 13px; color: var(--muted); }
+    .footer a { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+    .bottom-nav { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; height: var(--bottom-nav-height); background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px); border-top: 1px solid var(--line); grid-template-columns: repeat(5, 1fr); }
+    .bottom-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 10px; font-weight: 700; color: var(--muted); }
+    .bottom-btn.is-active { color: var(--accent); }
+
+    .drawer-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(15, 23, 42, 0.45); display: none; justify-content: flex-end; }
+    .drawer-backdrop.is-open { display: flex; }
+    .drawer { width: min(300px, 84vw); height: 100%; background: var(--surface); padding: 24px 20px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; }
+    .drawer-link { text-align: left; padding: 12px 14px; border-radius: 10px; font-size: 15px; font-weight: 700; color: var(--ink); background: #f7f8fc; }
+    .drawer-link.is-owner { background: #fff9db; border: 1px solid #eab308; }
+
+    @media (max-width: 960px) {
+      .nav-btn { padding: 7px 10px; font-size: 12.5px; }
+    }
+    @media (max-width: 860px) {
+      .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .info-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .pc-nav { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .owner-float-wrap { justify-content: flex-start; margin-top: 10px; padding: 0 14px; }
+      .container { padding: 14px 14px 104px; }
+      .hero { padding: 26px 20px; }
+      .bottom-nav { display: grid; }
+      .footer { padding-bottom: 92px; }
+      .note-item-title { white-space: normal; }
+    }
+    @media (max-width: 480px) {
+      .hub-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="unofficial-bar">
+    完全非公式の個人メモ・応援ページです（運営・公式とは無関係）。管理人：
+    <a href="https://x.com/HinanoAo" target="_blank" rel="noopener noreferrer">@HinanoAo</a>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="Home.html">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" fill="#3b5bdb" />
+          <circle cx="12" cy="7" r="3" fill="#ffffff" />
+          <circle cx="17" cy="12" r="3" fill="#3b5bdb" />
+        </svg>
+        <span>未完成パズル</span>
+        <span class="brand-badge">HOME</span>
+      </a>
+
+      <nav class="pc-nav" aria-label="メインメニュー">
+        <a class="nav-btn is-active" href="Home.html">ホーム</a>
+        <a class="nav-btn" href="Members.html">メンバー</a>
+        <a class="nav-btn" href="Call.html">コール表</a>
+        <a class="nav-btn" href="LiveArchive.html">Live Archive</a>
+        <a class="nav-btn" href="Encyclopedia.html">大百科</a>
+        <a class="nav-btn" href="Game.html">ミニゲーム</a>
+      </nav>
+
+      <button class="menu-toggle" type="button" id="openDrawer" aria-label="メニューを開く">☰</button>
+    </div>
+  </header>
+
+  <div class="owner-float-wrap" aria-label="管理人リンク">
+    <a class="owner-pill" href="https://x.com/HinanoAo" target="_blank" rel="noopener noreferrer">
+      <span class="owner-dot" aria-hidden="true"></span>
+      <span>管理人</span>
+      <span class="owner-pill-handle">@HinanoAo</span>
+      <span class="owner-pill-tag">𝕏 ↗</span>
+    </a>
+  </div>
+
+  <main class="container" id="top">
+    <section class="hero" aria-label="グループ紹介">
+      <svg class="hero-bg-puzzle" viewBox="0 0 800 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path class="piece-float" fill="#e03131" d="M530 28h64v22a13 13 0 0 1 0 26v22h-64z" />
+        <path class="piece-float" fill="#f06595" d="M645 20h62v62h-22a13 13 0 0 0-26 0h-14z" />
+        <path class="piece-float" fill="#fd7e14" d="M735 75h56v56h-56v-20a12 12 0 0 1 0-24z" />
+        <path class="piece-float" fill="#eab308" d="M620 125h64v64h-24a13 13 0 0 0-26 0h-14z" />
+        <path class="piece-float" fill="#2f9e44" d="M715 180h62v22a13 13 0 0 0 0 26v22h-62z" />
+        <path class="piece-float" fill="#7950f2" d="M525 225h68v62h-68v-22a13 13 0 0 0 0-26z" />
+        <path class="piece-float" fill="#22b8cf" d="M635 245h62v64h-22a13 13 0 0 1-26 0h-14z" />
+      </svg>
+
+      <div class="hero-content">
+        <div class="eyebrow">個人ファンメモ / 現場予習＆思い出置き場（by @HinanoAo）</div>
+        <h1>#未完成パズル と共に、<br>完成していく物語を。</h1>
+        <p class="catchcopy">「"未完成"は、可能性。」</p>
+        <p>
+          あるヲタクがまとめる未完成パズルの記録ページです。ライブで声を出すための<strong>コール表</strong>、過去の公演を振り返る<strong>Live Archive</strong>、
+          用語やネタをひける<strong>未完成パズル大百科</strong>、全7名の<strong>メンバー紹介</strong>、スキマ時間に遊べる<strong>ミニゲーム集</strong>を気ままに置いています。
+        </p>
+
+        <div class="color-dots" aria-label="メンバーカラー（全7色）">
+          <span class="color-dot" style="background: var(--c-red);" title="赤：立花咲希"></span>
+          <span class="color-dot" style="background: var(--c-pink);" title="ピンク：桜みぃ"></span>
+          <span class="color-dot" style="background: var(--c-yellow);" title="黄色：星野ひめか"></span>
+          <span class="color-dot" style="background: var(--c-orange);" title="オレンジ：夕陽あやね"></span>
+          <span class="color-dot" style="background: var(--c-green);" title="緑：日乃さら"></span>
+          <span class="color-dot" style="background: var(--c-purple);" title="紫：葉月りお"></span>
+          <span class="color-dot" style="background: var(--c-cyan);" title="水色：竹本しおり"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="ページ一覧">
+      <div class="section-head">
+        <h2 class="section-title">コンテンツメニュー</h2>
+        <p class="section-sub">思い立ったときに少しずつ追記中</p>
+      </div>
+
+      <div class="hub-grid">
+        <a class="hub-card is-featured" href="Call.html">
+          <div class="hub-top"><span class="hub-icon">📣</span><span class="status-pill is-live">公開中</span></div>
+          <div class="hub-title">コール表</div>
+          <div class="hub-desc">曲ごとのコール・クラップ・MIXまとめ。現場前の予習に！</div>
+        </a>
+
+        <a class="hub-card is-featured" href="LiveArchive.html">
+          <div class="hub-top"><span class="hub-icon">📝</span><span class="status-pill is-live">公開中</span></div>
+          <div class="hub-title">Live Archive</div>
+          <div class="hub-desc">過去のライブのセトリ履歴。日付や会場から思い出を振り返り。</div>
+        </a>
+
+        <a class="hub-card is-encyclopedia" href="Encyclopedia.html">
+          <div class="hub-top"><span class="hub-icon">📖</span><span class="status-pill is-book">見開き辞書</span></div>
+          <div class="hub-title">未完成パズル大百科</div>
+          <div class="hub-desc">退勤mix・根性mixの由来や百戦練馬？など、現場ネタを本のように収録。</div>
+        </a>
+
+        <a class="hub-card is-featured" href="Members.html">
+          <div class="hub-top"><span class="hub-icon">👥</span><span class="status-pill is-live">公開中</span></div>
+          <div class="hub-title">メンバー紹介（全7名）</div>
+          <div class="hub-desc">赤・ピンク・黄・オレンジ・緑・紫・水色。カードから詳細ビューへ。</div>
+        </a>
+
+        <a class="hub-card is-featured" href="Game.html">
+          <div class="hub-top"><span class="hub-icon">🎮</span><span class="status-pill is-live">遊べる</span></div>
+          <div class="hub-title">ミニゲーム集</div>
+          <div class="hub-desc">3×3パズル・定時退勤ダッシュ・百戦練馬？ 全国記録＆Xシェア対応。</div>
+        </a>
+
+        <a class="hub-card is-note" href="https://note.com/mikapa_callme" target="_blank" rel="noopener noreferrer">
+          <div class="hub-top"><span class="hub-icon">📓</span><span class="status-pill is-ext">note</span></div>
+          <div class="hub-title">日記・レポ（note）</div>
+          <div class="hub-desc">現場レポや感想日記をnoteでチェック。</div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="note-feed" aria-label="note最新投稿">
+      <div class="section-head">
+        <h2 class="section-title">📓 note 最新投稿</h2>
+        <a class="section-sub" href="https://note.com/mikapa_callme" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:700;">過去のnote記事一覧へ ↗</a>
+      </div>
+      <div class="note-card">
+        <div id="noteFeedContainer" aria-live="polite">
+          <ul class="note-list">
+            <li class="note-skeleton"></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="fan-info" aria-label="魅力とSNS">
+      <div class="section-head"><h2 class="section-title">ひろげよう"未完成パズル"の輪</h2><p class="section-sub"></p></div>
+      <div class="info-grid">
+        <div class="card">
+          <ul class="point-list">
+            <li class="point-item"><span class="point-badge">01</span><div><div class="point-title">"未完成"は可能性。</div><div class="point-desc">成長そのものを輝きに変え、夢を叶える瞬間一つひとつを特別なものにする。日々のライブやSNSまで毎日全力疾走。</div></div></li>
+            <li class="point-item"><span class="point-badge">02</span><div><div class="point-title">初めて聴くなら『未完成パズル』</div><div class="point-desc">立花咲希さん作詞の表題曲をはじめ、1stミニアルバム『ONE PIECE』は王道もエモさも詰まった名盤。ライブでのフロアの一体感も大きな魅力。</div></div></li>
+            <li class="point-item"><span class="point-badge">03</span><div><div class="point-title">7色のパズル</div><div class="point-desc">個性豊かで、多彩な経歴を持つ赤・ピンク・黄・オレンジ・緑・紫・水色の7名。初見でもきっと気になるピースが見つかります。</div></div></li>
+          </ul>
+        </div>
+        <div class="card tag-box">
+          <div>
+            <div style="font-weight:800; font-size:15px; margin-bottom:8px;">ハッシュタグをコピーして応援</div>
+            <button class="hashtag-chip" type="button" id="copyTagBtn"><span>#未完成パズル</span><span style="font-size:12px;">コピー</span></button>
+            <div class="copy-feedback" id="copyFeedback"></div>
+          </div>
+          <div class="link-stack">
+            <a class="ext-link" href="https://twitter.com/intent/tweet?text=%23%E6%9C%AA%E5%AE%8C%E6%88%90%E3%83%91%E3%82%BA%E3%83%AB%20" target="_blank" rel="noopener noreferrer"><span>Xで応援ポストを作る</span><span>↗</span></a>
+            <a class="ext-link" href="https://note.com/mikapa_callme" target="_blank" rel="noopener noreferrer"><span>日記・レポ（note）を見る</span><span>↗</span></a>
+            <a class="ext-link" href="https://mikanseipuzzle.com/" target="_blank" rel="noopener noreferrer"><span>公式サイトを見る</span><span>↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <strong>未完成パズル 非公式ファンページ</strong>（管理人：<a href="https://x.com/HinanoAo" target="_blank" rel="noopener noreferrer">@HinanoAo</a>）<br />
+    当サイトはファン個人による非公式のサイトです。画像・ロゴ・楽曲等の権利は各権利者に帰属します。
+  </footer>
+
+  <nav class="bottom-nav" aria-label="下部ナビゲーション">
+    <a class="bottom-btn is-active" href="Home.html"><span>🏠</span><span>ホーム</span></a>
+    <a class="bottom-btn" href="Members.html"><span>👥</span><span>メンバー</span></a>
+    <a class="bottom-btn" href="Call.html"><span>📣</span><span>コール表</span></a>
+    <a class="bottom-btn" href="Game.html"><span>🎮</span><span>ゲーム</span></a>
+    <a class="bottom-btn" href="LiveArchive.html"><span>📝</span><span>Archive</span></a>
+  </nav>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true">
+    <div class="drawer" role="dialog" aria-label="メニュー">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <strong>メニュー</strong>
+        <button type="button" id="closeDrawer" aria-label="閉じる">✕</button>
+      </div>
+      <a class="drawer-link" href="Home.html">🏠 ホーム</a>
+      <a class="drawer-link" href="Members.html">👥 メンバー紹介（全7名）</a>
+      <a class="drawer-link" href="Call.html">📣 コール表</a>
+      <a class="drawer-link" href="LiveArchive.html">📝 Live Archive</a>
+      <a class="drawer-link" href="Encyclopedia.html">📖 未完成パズル大百科</a>
+      <a class="drawer-link" href="Game.html" id="drawerGameLink">🎮 ミニゲーム集</a>
+      <a class="drawer-link" href="https://note.com/mikapa_callme" target="_blank" rel="noopener noreferrer">📓 日記・レポ（note）↗</a>
+      <a class="drawer-link is-owner" href="https://x.com/HinanoAo" target="_blank" rel="noopener noreferrer">𝕏 管理人 @HinanoAo ↗</a>
+    </div>
+  </div>
+
+  <script>
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+    const openDrawerBtn = document.getElementById('openDrawer');
+    const closeDrawerBtn = document.getElementById('closeDrawer');
+    const copyTagBtn = document.getElementById('copyTagBtn');
+    const copyFeedback = document.getElementById('copyFeedback');
+
+    function closeDrawer() {
+      drawerBackdrop.classList.remove('is-open');
+      drawerBackdrop.setAttribute('aria-hidden', 'true');
+    }
+
+    openDrawerBtn.addEventListener('click', () => {
+      drawerBackdrop.classList.add('is-open');
+      drawerBackdrop.setAttribute('aria-hidden', 'false');
+    });
+    closeDrawerBtn.addEventListener('click', closeDrawer);
+    document.getElementById('drawerGameLink').addEventListener('click', closeDrawer);
+    drawerBackdrop.addEventListener('click', (e) => {
+      if (e.target === drawerBackdrop) closeDrawer();
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeDrawer();
+    });
+
+    copyTagBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('#未完成パズル');
+        copyFeedback.textContent = '「#未完成パズル」をコピーしました！';
+        setTimeout(() => { copyFeedback.textContent = ''; }, 2500);
+      } catch {
+        copyFeedback.textContent = 'コピーに失敗しました';
+      }
+    });
+
+    // note RSS 取得（最新1件のみ）
+    (async function loadNoteFeed() {
+      const container = document.getElementById('noteFeedContainer');
+      const rssUrl = 'https://note.com/mikapa_callme/rss';
+
+      const formatDate = (dateStr) => {
+        const d = new Date(dateStr);
+        if (Number.isNaN(d.getTime())) return '';
+        return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+      };
+
+      const renderLatest = (item) => {
+        const ul = document.createElement('ul');
+        ul.className = 'note-list';
+        const li = document.createElement('li');
+        li.className = 'note-item';
+        const a = document.createElement('a');
+        a.href = item.link;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+
+        const main = document.createElement('span');
+        main.className = 'note-item-main';
+
+        const title = document.createElement('span');
+        title.className = 'note-item-title';
+        title.textContent = item.title;
+        main.appendChild(title);
+
+        const dateText = formatDate(item.pubDate);
+        if (dateText) {
+          const dateEl = document.createElement('span');
+          dateEl.className = 'note-item-date';
+          dateEl.textContent = dateText;
+          main.appendChild(dateEl);
+        }
+
+        const arrow = document.createElement('span');
+        arrow.className = 'note-item-arrow';
+        arrow.textContent = '読む ↗';
+
+        a.append(main, arrow);
+        li.appendChild(a);
+        ul.appendChild(li);
+        container.replaceChildren(ul);
+      };
+
+      const parseXmlRss = (xmlText) => {
+        const doc = new DOMParser().parseFromString(xmlText, 'application/xml');
+        if (doc.querySelector('parsererror')) return [];
+        return Array.from(doc.querySelectorAll('item')).map((node) => ({
+          title: node.querySelector('title')?.textContent?.trim() || '無題の記事',
+          link: node.querySelector('link')?.textContent?.trim() || 'https://note.com/mikapa_callme',
+          pubDate: node.querySelector('pubDate')?.textContent?.trim() || ''
+        }));
+      };
+
+      try {
+        const res = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(rssUrl)}`, { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          const items = data?.contents ? parseXmlRss(data.contents) : [];
+          if (items.length) {
+            renderLatest(items[0]);
+            return;
+          }
+        }
+      } catch (_) {}
+
+      try {
+        const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`, { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data?.items) && data.items.length) {
+            const it = data.items[0];
+            renderLatest({
+              title: it.title || '無題の記事',
+              link: it.link || 'https://note.com/mikapa_callme',
+              pubDate: it.pubDate || ''
+            });
+            return;
+          }
+        }
+      } catch (_) {}
+
+      container.innerHTML = `
+        <div class="note-status">
+          最新見出しを自動取得できませんでした。<a href="https://note.com/mikapa_callme" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:700;text-decoration:underline;">noteのプロフィールページ</a>から最新記事をご確認ください。
+        </div>
+      `;
+    })();
+  </script>
+</body>
+</html>

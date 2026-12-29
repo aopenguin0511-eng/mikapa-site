@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>コール表 | 未完成パズル 非公式応援サイト</title>
+  <meta name="description" content="未完成パズル（ミカンセイパズル）の非公式応援サイト・コール表。歌詞なしのタイミング・コール・MIX確認、予習進捗パズルに対応。" />
+
+  <!-- OGP（SNSシェア用） -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="コール表 | 未完成パズル 非公式応援サイト" />
+  <meta property="og:description" content="全曲一覧から選んで、現場前の予習に使える非公式コール表（歌詞なし・非公式）。" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-soft: #f8f9fd;
+      --ink: #171923;
+      --muted: #5a6275;
+      --line: #e3e7f2;
+      --accent: #3b5bdb;
+      --accent-soft: #eef2ff;
+      --success: #087f5b;
+      --success-soft: #e6fcf5;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow: 0 10px 28px rgba(23, 25, 35, 0.06);
+      --nav-height: 60px;
+      --bottom-nav-height: 66px;
+
+      /* コール種別カラー */
+      --tag-mix-bg: #fff5f5;
+      --tag-mix-fg: #c92a2a;
+      --tag-call-bg: #fff4e6;
+      --tag-call-fg: #d9480f;
+      --tag-orig-bg: #e6fcf5;
+      --tag-orig-fg: #087f5b;
+      --tag-koujou-bg: #f3f0ff;
+      --tag-koujou-fg: #5f3dc4;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .unofficial-bar {
+      background: #171923;
+      color: #f1f3f5;
+      font-size: 11px;
+      text-align: center;
+      padding: 6px 12px;
+      letter-spacing: 0.02em;
+      line-height: 1.4;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--nav-height);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-badge {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* Menuボタン */
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .menu-toggle:hover,
+    .menu-toggle[aria-expanded="true"] {
+      background: var(--accent-soft);
+      border-color: #bac8ff;
+      color: var(--accent);
+    }
+
+    .menu-icon {
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 16px;
+      height: 12px;
+    }
+
+    .menu-icon span {
+      display: block;
+      width: 100%;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .menu-toggle[aria-expanded="true"] .menu-icon span:nth-child(1) {
+      transform: translateY(5px) rotate(45deg);
+    }
+
+    .menu-toggle[aria-expanded="true"] .menu-icon span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-toggle[aria-expanded="true"] .menu-icon span:nth-child(3) {
+      transform: translateY(-5px) rotate(-45deg);
+    }
+
+    /* ドロップダウン／スライドメニューバー */
+    .menu-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 35;
+      background: rgba(23, 25, 35, 0.28);
+      backdrop-filter: blur(2px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .menu-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .menu-drawer {
+      position: fixed;
+      top: calc(var(--nav-height) + 27px);
+      right: 16px;
+      z-index: 50;
+      width: min(300px, calc(100vw - 32px));
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 18px 42px rgba(23, 25, 35, 0.14);
+      opacity: 0;
+      transform: translateY(-8px) scale(0.98);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .menu-drawer.is-open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .menu-drawer-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      padding: 4px 10px 8px;
+      letter-spacing: 0.04em;
+    }
+
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: left;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .menu-item:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .menu-item.is-active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .menu-item-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 18px 16px 104px;
+    }
+
+    .back-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .back-btn,
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .back-btn:hover,
+    .action-btn:hover {
+      background: var(--accent-soft);
+      border-color: #bac8ff;
+      color: var(--accent);
+    }
+
+    .page-head {
+      background: linear-gradient(135deg, #ffffff 0%, #eef2ff 62%, #fff5f8 100%);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .page-head h1 {
+      margin: 0 0 6px;
+      font-size: clamp(21px, 4.5vw, 28px);
+      line-height: 1.25;
+    }
+
+    .page-head p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .note-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* 再訪動線：予習進捗パズル（ジグソー風デザイン） */
+    .puzzle-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 18px 18px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .puzzle-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .puzzle-title {
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .puzzle-status {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .puzzle-status.is-complete {
+      color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .puzzle-board {
+      background: #e9edf7;
+      border: 2px solid #d5dcf0;
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: inset 0 3px 10px rgba(23, 25, 35, 0.08);
+      transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .puzzle-board.is-complete {
+      background: linear-gradient(135deg, #eef2ff 0%, #e6fcf5 100%);
+      border-color: #63e6be;
+      box-shadow: 0 12px 28px rgba(8, 127, 91, 0.14);
+    }
+
+    .jigsaw-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      max-width: 540px;
+      margin: 0 auto;
+      transition: gap 0.25s ease;
+    }
+
+    .jigsaw-grid.is-complete {
+      gap: 0;
+      filter: drop-shadow(0 8px 18px rgba(23, 25, 35, 0.16));
+    }
+
+    .jigsaw-piece {
+      position: relative;
+      padding: 0;
+      background: none;
+      border: 0;
+      aspect-ratio: 120 / 92;
+      display: block;
+      transition: transform 0.16s ease, filter 0.16s ease, margin 0.25s ease;
+    }
+
+    .jigsaw-piece:hover {
+      transform: translateY(-2px) scale(1.03);
+      z-index: 2;
+    }
+
+    .jigsaw-piece svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .jigsaw-piece .piece-shape {
+      fill: #f4f6fb;
+      stroke: #b9c4dd;
+      stroke-width: 2.5;
+      stroke-dasharray: 6 4;
+      transition: fill 0.2s ease, stroke 0.2s ease, stroke-width 0.2s ease;
+    }
+
+    .jigsaw-piece .piece-num {
+      fill: #6c7791;
+      font-size: 16px;
+      font-weight: 800;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+    .jigsaw-piece .piece-sub {
+      fill: #8c96ad;
+      font-size: 9px;
+      font-weight: 700;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+    .jigsaw-piece.is-done {
+      filter: drop-shadow(0 4px 8px rgba(59, 91, 219, 0.22));
+    }
+
+    .jigsaw-piece.is-done .piece-shape {
+      fill: var(--piece-fill, #3b5bdb);
+      stroke: rgba(255, 255, 255, 0.85);
+      stroke-width: 2.5;
+      stroke-dasharray: none;
+    }
+
+    .jigsaw-piece.is-done .piece-num,
+    .jigsaw-piece.is-done .piece-sub {
+      fill: #ffffff;
+    }
+
+    /* 全完了時：隙間を閉じてくっつける */
+    .jigsaw-grid.is-complete .jigsaw-piece {
+      filter: none;
+    }
+
+    .jigsaw-grid.is-complete .jigsaw-piece:hover {
+      transform: scale(1.02);
+      z-index: 6;
+    }
+
+    .jigsaw-grid.is-complete .jigsaw-piece .piece-shape {
+      stroke: rgba(255, 255, 255, 0.35);
+      stroke-width: 1.25;
+    }
+
+    .jigsaw-grid.is-complete .jigsaw-piece:nth-child(1) { z-index: 3; margin-right: -8px; margin-bottom: -6px; }
+    .jigsaw-grid.is-complete .jigsaw-piece:nth-child(2) { z-index: 2; margin-left: -8px; margin-right: -8px; margin-bottom: -6px; }
+    .jigsaw-grid.is-complete .jigsaw-piece:nth-child(3) { z-index: 3; margin-left: -8px; margin-bottom: -6px; }
+    .jigsaw-grid.is-complete .jigsaw-piece:nth-child(4) { z-index: 4; margin-top: -6px; margin-right: -8px; }
+    .jigsaw-grid.is-complete .jigsaw-piece:nth-child(5) { z-index: 5; margin-top: -6px; margin-left: -8px; margin-right: -8px; }
+    .jigsaw-grid.is-complete .jigsaw-piece:nth-child(6) { z-index: 4; margin-top: -6px; margin-left: -8px; }
+
+    .puzzle-hint {
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .song-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .song-card {
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .song-card:hover {
+      transform: translateY(-2px);
+      border-color: #bac8ff;
+      box-shadow: var(--shadow);
+    }
+
+    .song-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .song-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .song-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .song-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .song-check {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #f1f3f9;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .song-check.is-done {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .song-arrow {
+      font-size: 18px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .legend-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .call-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .badge-mix { background: var(--tag-mix-bg); color: var(--tag-mix-fg); }
+    .badge-call { background: var(--tag-call-bg); color: var(--tag-call-fg); }
+    .badge-orig { background: var(--tag-orig-bg); color: var(--tag-orig-fg); }
+    .badge-koujou { background: var(--tag-koujou-bg); color: var(--tag-koujou-fg); }
+
+    .detail-view {
+      display: none;
+    }
+
+    .detail-view.is-active {
+      display: block;
+    }
+
+    .list-view.is-hidden {
+      display: none;
+    }
+
+    .call-table {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .call-row {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .call-row:last-child {
+      border-bottom: 0;
+    }
+
+    .part-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 10px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .call-body {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .call-text {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .call-lines {
+      font-size: 14px;
+      color: var(--ink);
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 14px;
+      white-space: pre-line;
+      line-height: 1.75;
+    }
+
+    .call-memo {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .detail-links {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .ext-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .ext-btn:hover {
+      background: var(--accent-soft);
+      border-color: #bac8ff;
+      color: var(--accent);
+    }
+
+    .footer {
+      margin-top: 40px;
+      padding: 22px 18px;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      height: var(--bottom-nav-height);
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line);
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    .bottom-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .bottom-btn.is-active {
+      color: var(--accent);
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        padding: 14px 12px 96px;
+      }
+      .page-head {
+        padding: 18px 16px;
+      }
+      .puzzle-panel {
+        padding: 14px 12px;
+      }
+      .puzzle-board {
+        padding: 8px;
+      }
+      .song-grid {
+        grid-template-columns: 1fr;
+      }
+      .song-card {
+        padding: 13px 14px;
+      }
+      .song-title {
+        white-space: normal;
+        line-height: 1.35;
+      }
+      .call-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 14px;
+      }
+      .part-label {
+        width: fit-content;
+      }
+      .call-lines {
+        font-size: 13px;
+        padding: 10px 12px;
+      }
+      .back-btn,
+      .action-btn,
+      .ext-btn {
+        min-height: 40px;
+      }
+      .bottom-nav {
+        display: grid;
+      }
+      .footer {
+        padding-bottom: 92px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="unofficial-bar">
+    非公式ファンページです。著作権に配慮し、歌詞は掲載せずコール・タイミングのみ記載しています。
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="Home.html">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" fill="#3b5bdb" />
+          <circle cx="12" cy="7" r="3" fill="#ffffff" />
+          <circle cx="17" cy="12" r="3" fill="#3b5bdb" />
+        </svg>
+        <span>未完成パズル</span>
+        <span class="brand-badge">CALLS</span>
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-expanded="false"
+        aria-controls="menuDrawer"
+        aria-label="メニューを開く"
+      >
+        <span class="menu-icon" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        <span>Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Menu背景オーバーレイ -->
+  <div class="menu-backdrop" id="menuBackdrop"></div>
+
+  <!-- Menu押下時に表示されるメニューバー -->
+  <aside class="menu-drawer" id="menuDrawer" aria-label="サイトメニュー" aria-hidden="true">
+    <div class="menu-drawer-title">SITE MENU</div>
+    <nav class="menu-list">
+      <a class="menu-item" href="Home.html">
+        <span class="menu-item-left"><span>🏠</span><span>ホーム</span></span>
+        <span>›</span>
+      </a>
+      <a class="menu-item" href="Members.html">
+        <span class="menu-item-left"><span>👥</span><span>メンバー紹介</span></span>
+        <span>›</span>
+      </a>
+      <a class="menu-item is-active" href="Call.html">
+        <span class="menu-item-left"><span>📣</span><span>コール表</span></span>
+        <span>›</span>
+      </a>
+      <a class="menu-item" href="LiveArchive.html">
+        <span class="menu-item-left"><span>📝</span><span>Live Archive</span></span>
+        <span>›</span>
+      </a>
+      <a class="menu-item" href="Encyclopedia.html">
+        <span class="menu-item-left"><span>📖</span><span>未完成パズル大百科</span></span>
+        <span>›</span>
+      </a>
+      <a class="menu-item" href="Game.html">
+        <span class="menu-item-left"><span>🎮</span><span>ミニゲーム集</span></span>
+        <span>›</span>
+      </a>
+      <a class="menu-item" href="https://note.com/mikapa_callme" target="_blank" rel="noopener noreferrer">
+        <span class="menu-item-left"><span>📓</span><span>日記・レポ（note）</span></span>
+        <span>↗</span>
+      </a>
+    </nav>
+  </aside>
+
+  <main class="container">
+    <!-- ===== 全曲一覧ビュー ===== -->
+    <section class="list-view" id="listView" aria-label="曲一覧">
+      <div class="back-bar">
+        <a class="back-btn" href="Home.html">← ホームに戻る</a>
+      </div>
+
+      <div class="page-head">
+        <h1>📣 コール表（全曲一覧）</h1>
+        <p>曲名を選ぶと、パートごとのMIX・口上・オリジナルコールが表示されます。</p>
+        <div class="note-box">
+          ※非公式応援サイトです。権利配慮のため歌詞は掲載していません。公式情報の確認や最新版のコール表は
+          <a href="https://note.com/mikapa_callme" target="_blank" rel="noopener noreferrer" style="color: var(--accent); font-weight: 700; text-decoration: underline;">note（未完成パズル コール【非公式】）↗</a>
+          もあわせてご確認ください。
+        </div>
+      </div>
+
+      <!-- 再訪を促す動線：予習進捗パズル（ジグソー風・ブラウザ保存） -->
+      <section class="puzzle-panel" aria-label="予習進捗パズル">
+        <div class="puzzle-head">
+          <div class="puzzle-title">🧩 予習進捗パズル</div>
+          <div class="puzzle-status" id="puzzleStatus">0 / 6 ピース完成</div>
+        </div>
+        <div class="puzzle-board" id="puzzleBoard">
+          <div class="jigsaw-grid" id="puzzleGrid"></div>
+        </div>
+        <div class="puzzle-hint">各曲のコール詳細で「予習完了にする」を押すと、パズルピースがはまります（端末内に自動保存）。</div>
+      </section>
+
+      <div class="song-grid" id="songGrid"></div>
+    </section>
+
+    <!-- ===== 曲別コール詳細ビュー ===== -->
+    <section class="detail-view" id="detailView" aria-label="コール詳細">
+      <div class="back-bar">
+        <button class="back-btn" type="button" id="backToList">← 曲一覧に戻る</button>
+        <button class="action-btn" type="button" id="toggleDoneBtn">🧩 予習完了にする</button>
+      </div>
+
+      <div class="page-head">
+        <div id="detailAlbum" style="font-size:12px; font-weight:700; color:var(--accent); margin-bottom:4px;"></div>
+        <h1 id="detailTitle">曲名</h1>
+        <p id="detailDesc">説明</p>
+      </div>
+
+      <div class="legend" aria-label="バッジの見方">
+        <div class="legend-tags">
+          <span class="call-badge badge-mix">MIX</span>
+          <span class="call-badge badge-koujou">口上</span>
+          <span class="call-badge badge-orig">オリジナル</span>
+        </div>
+        <a class="ext-btn" id="noteLink" href="https://note.com/mikapa_callme" target="_blank" rel="noopener noreferrer" style="padding: 6px 12px; font-size: 12px;">
+          <span>noteで見る</span>
+          <span>↗</span>
+        </a>
+      </div>
+
+      <div class="call-table" id="callTable"></div>
+
+      <div class="detail-links">
+        <a class="ext-btn" href="LiveArchive.html">
+          <span>📝 Live Archiveを見る</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <strong>未完成パズル 非公式ファンページ</strong>（管理人：<a href="https://x.com/HinanoAo" target="_blank" rel="noopener noreferrer">@HinanoAo</a>）<br />
+    当サイトはファン個人による非公式のサイトです。画像・ロゴ・楽曲等の権利は各権利者に帰属します。
+  </footer>
+
+  <!-- スマホ下部固定タブ（プラットフォーム風UI） -->
+  <nav class="bottom-nav" aria-label="下部ナビゲーション">
+    <a class="bottom-btn" href="Home.html">
+      <span>🏠</span>
+      <span>ホーム</span>
+    </a>
+    <a class="bottom-btn" href="Members.html">
+      <span>👥</span>
+      <span>メンバー</span>
+    </a>
+    <a class="bottom-btn is-active" href="Call.html">
+      <span>📣</span>
+      <span>コール表</span>
+    </a>
+    <a class="bottom-btn" href="Game.html">
+      <span>🎮</span>
+      <span>ゲーム</span>
+    </a>
+    <a class="bottom-btn" href="LiveArchive.html">
+      <span>📝</span>
+      <span>Archive</span>
+    </a>
+  </nav>
+
+  <script>
+    // コール表データ（各曲のコール内容・構成は変更しない）
+    const SONGS = [
+      {
+        id: 'mikansei-puzzle',
+        noteUrl: 'https://note.com/mikapa_callme/n/nd73ee18418bb',
+        title: '未完成パズル',
+        album: '1stミニアルバム『ONE PIECE』',
+        summary: 'メンバー兼プロデューサー立花咲希による未完成パズルの夢が詰まった歌詞と、疾走感のあるmixがポイント。',
+        calls: [
+          {
+            part: 'イントロ',
+            type: 'mix',
+            label: 'MIX',
+            text: '倍速スタンダードMIX',
+            lines: 'タイガー ファイヤー サイバー ファイバー\nダイバー バイバー ジャージャー（倍速）',
+            memo: ''
+          },
+          {
+            part: '1サビ後',
+            type: 'mix',
+            label: 'MIX',
+            text: '倍速日本語MIX',
+            lines: '虎 火 人造 繊維 海女 振動 化繊（倍速）',
+            memo: ''
+          },
+          {
+            part: '間奏',
+            type: 'mix',
+            label: 'MIX',
+            text: 'アイヌ日可変',
+            lines: 'ウィスペケスィ チャペチャペチャペ\nチャペアペカラキナカラアペチャペ\n除去 飛 除去 虎 虎 虎\n虎火人造繊維海女振動化繊（倍速）',
+            memo: ''
+          },
+          {
+            part: 'アウトロ',
+            type: 'mix',
+            label: 'MIX',
+            text: 'スペイン語MIX',
+            lines: 'バーモス(始動)\nティグレ フェゴ シベル フィブラ\nブゾ ビブラル ヘルセイ\nボラーレ リンピアパラブリサス',
+            memo: ''
+          }
+        ]
+      },
+      {
+        id: 'tokimeki-meter',
+        noteUrl: 'https://note.com/mikapa_callme/n/n1f2b737b4d8f',
+        title: 'トキメキメーター',
+        album: '1stミニアルバム『ONE PIECE』',
+        summary: 'スタンダード → 日本語 → アウトロはアイヌ語MIXの王道構成。',
+        calls: [
+          {
+            part: 'イントロ',
+            type: 'mix',
+            label: 'MIX',
+            text: 'スタンダードMIX',
+            lines: 'タイガー ファイヤー サイバー ファイバー\nダイバー バイバー ジャージャー',
+            memo: ''
+          },
+          {
+            part: '1サビ後',
+            type: 'mix',
+            label: 'MIX',
+            text: '日本語MIX',
+            lines: '虎 火 人造 繊維 海女 振動 化繊',
+            memo: ''
+          },
+          {
+            part: 'アウトロ',
+            type: 'mix',
+            label: 'MIX',
+            text: 'アイヌ語MIX',
+            lines: 'チャペ アペ カラ キナ ララ トゥスケ\nミョーホントゥスケ',
+            memo: ''
+          }
+        ]
+      },
+      {
+        id: 'maemuki-poten',
+        noteUrl: 'https://note.com/mikapa_callme/n/nbd32b0d846e9',
+        title: 'マエムキポテン',
+        album: '1stミニアルバム『ONE PIECE』',
+        summary: 'サビの横移動と、メンバー竹本しおりの発言から生まれた間奏の退勤MIXが特徴のグループNo.１湧き曲。',
+        calls: [
+          {
+            part: 'イントロ',
+            type: 'mix',
+            label: 'MIX',
+            text: 'タイタタタイタイ始動',
+            lines: 'タイタタタイタイ タイタタタイタイ\nタイタタタイタイ タイガー ファイヤー\nサイバー ファイバー ダイバー バイバー ジャージャー',
+            memo: ''
+          },
+          {
+            part: '1サビ後',
+            type: 'mix',
+            label: 'MIX',
+            text: '虎火始動',
+            lines: '虎虎虎虎 ×3\n虎 火（始動）\n人造 繊維 海女 振動\n化繊 飛 除去',
+            memo: ''
+          },
+          {
+            part: '間奏',
+            badges: [
+              { type: 'mix', label: 'MIX' },
+              { type: 'orig', label: 'オリジナル' }
+            ],
+            text: '根性MIX または 退勤MIX',
+            lines: '【根性mix】\n根性 根性 ど根性\n俺がやらなきゃ誰がやる\n休日出勤当たり前\nノルマ 残業 気にしない\n\n【退勤MIX（未完成パズルオリジナル）】\n退勤 退勤 超退勤\n36協定絶対順守\n有給消化は当たり前\nリモート フレックス 賃金アップ',
+            memo: '※時と場合によって「根性MIX」と「退勤MIX」を使い分けます'
+          }
+        ]
+      },
+      {
+        id: 'koi-no-kamisama',
+        noteUrl: 'https://note.com/mikapa_callme/n/nd463fb9daf95',
+        title: '恋の神様にご用心',
+        album: '1stミニアルバム『ONE PIECE』',
+        summary: '間奏のガチ恋口上（Full）から、倍速MIX2連発へつながる盛り上がり曲。',
+        calls: [
+          {
+            part: '1サビ後',
+            type: 'mix',
+            label: 'MIX',
+            text: '日本語MIX',
+            lines: '虎 火 人造 繊維 海女 振動 化繊',
+            memo: ''
+          },
+          {
+            part: '間奏',
+            type: 'koujou',
+            label: '口上',
+            text: 'ガチ恋口上（Full）',
+            lines: '言いたいことがあるんだよ\nやっぱり（推しメン）は可愛いよ\n好き好き大好きやっぱ好き\nやっと見つけたお姫様\n俺が生まれてきた理由\nそれはお前に出会うため\n俺と一緒に人生歩もう\n世界で一番愛してる\nア・イ・シ・テ・ル',
+            memo: '（推しメン）の部分は推しの名前に合わせてコール'
+          },
+          {
+            part: '間奏後',
+            type: 'mix',
+            label: 'MIX',
+            text: '倍速スタンダードMIX & 倍速日本語MIX',
+            lines: '歌詞：あれれ!?ちょっと!タンマ!急展開!\nタイガー ファイヤー サイバー ファイバー ダイバー バイバー ジャージャー（倍速）\n歌詞：やばい!ちょっと!タンマ!急展開!\n虎 火 人造 繊維 海女 振動 化繊（倍速）',
+            memo: ''
+          }
+        ]
+      },
+      {
+        id: 'sukidayo-kizuite',
+        noteUrl: 'https://note.com/mikapa_callme/n/nbf11e338efb9',
+        title: '好きだよ、気づいて',
+        album: '1stミニアルバム『ONE PIECE』',
+        summary: '落ちサビ直前、桜みぃの甘い告白パートは卒倒者が続出する。',
+        calls: [
+          {
+            part: 'イントロ',
+            type: 'mix',
+            label: 'MIX',
+            text: 'スタンダードMIX',
+            lines: 'タイガー ファイヤー サイバー ファイバー\nダイバー バイバー ジャージャー',
+            memo: ''
+          },
+          {
+            part: '1サビ後',
+            type: 'mix',
+            label: 'MIX',
+            text: '日本語MIX',
+            lines: '虎 火 人造 繊維 海女 振動 化繊',
+            memo: ''
+          },
+          {
+            part: 'アウトロ',
+            type: 'koujou',
+            label: '口上 / MIX',
+            text: 'チャペ虎タイガー',
+            lines: '世界で一番愛してる\n（推しメン）に捧げるチャペ虎タイガー\nチャペ×8 I LOVE YOU',
+            memo: '※（推しメン）の部分は推しの名前に合わせてコール'
+          }
+        ]
+      },
+      {
+        id: 'dawn-break',
+        noteUrl: 'https://note.com/mikapa_callme/n/n3e4df7f51173',
+        title: 'Dawn Break',
+        album: '1stミニアルバム『ONE PIECE』',
+        summary: '未完成パズルを代表するエモ曲。イントロの夕陽あやねの歌い出しから至高。',
+        calls: [
+          {
+            part: 'イントロ',
+            type: 'mix',
+            label: 'MIX',
+            text: 'スタンダードMIX',
+            lines: 'タイガー ファイヤー サイバー ファイバー\nダイバー バイバー ジャージャー',
+            memo: ''
+          },
+          {
+            part: '1サビ後',
+            type: 'mix',
+            label: 'MIX',
+            text: '日本語MIX',
+            lines: '虎 火 人造 繊維 海女 振動 化繊',
+            memo: ''
+          },
+          {
+            part: 'アウトロ',
+            type: 'mix',
+            label: 'MIX',
+            text: 'ドイツ語MIX',
+            lines: 'ゲーエンヴィアー(始動)\nティーガァ フォイエル クゥンスト フィーバー\nタゥツァー シュビングング フェーミーファーザー\nフィリーゲン カールハインツシュナイダー',
+            memo: ''
+          }
+        ]
+      }
+    ];
+
+    // 3x2 ジグソーパズル用のSVGパス（各ピースの凹凸形状）
+    const JIGSAW_PIECES = [
+      { color: '#3b5bdb', path: 'M10,12 H102 V38 C112,38 118,45 118,52 C118,59 112,66 102,66 V84 H68 C68,94 61,99 54,99 C47,99 40,94 40,84 H10 Z', cx: 56, cy: 48 },
+      { color: '#7048e8', path: 'M18,12 H102 V38 C112,38 118,45 118,52 C118,59 112,66 102,66 V84 H74 C74,74 67,69 60,69 C53,69 46,74 46,84 H18 V66 C28,66 34,59 34,52 C34,45 28,38 18,38 Z', cx: 60, cy: 44 },
+      { color: '#0ca678', path: 'M18,12 H110 V84 H76 C76,94 69,99 62,99 C55,99 48,94 48,84 H18 V66 C28,66 34,59 34,52 C34,45 28,38 18,38 Z', cx: 64, cy: 48 },
+      { color: '#f76707', path: 'M10,20 H40 C40,30 47,35 54,35 C61,35 68,30 68,20 H102 V40 C112,40 118,47 118,54 C118,61 112,68 102,68 V88 H10 Z', cx: 56, cy: 56 },
+      { color: '#e64980', path: 'M18,20 H46 C46,10 53,5 60,5 C67,5 74,10 74,20 H102 V40 C112,40 118,47 118,54 C118,61 112,68 102,68 V88 H18 V68 C28,68 34,61 34,54 C34,47 28,40 18,40 Z', cx: 60, cy: 54 },
+      { color: '#1098ad', path: 'M18,20 H48 C48,30 55,35 62,35 C69,35 76,30 76,20 H110 V88 H18 V68 C28,68 34,61 34,54 C34,47 28,40 18,40 Z', cx: 64, cy: 56 }
+    ];
+
+    const STORAGE_KEY = 'mikapa_call_puzzle_done_v1';
+    let currentSongId = null;
+
+    const listView = document.getElementById('listView');
+    const detailView = document.getElementById('detailView');
+    const songGrid = document.getElementById('songGrid');
+    const puzzleBoard = document.getElementById('puzzleBoard');
+    const puzzleGrid = document.getElementById('puzzleGrid');
+    const puzzleStatus = document.getElementById('puzzleStatus');
+    const backToList = document.getElementById('backToList');
+    const toggleDoneBtn = document.getElementById('toggleDoneBtn');
+    const detailAlbum = document.getElementById('detailAlbum');
+    const detailTitle = document.getElementById('detailTitle');
+    const detailDesc = document.getElementById('detailDesc');
+    const callTable = document.getElementById('callTable');
+
+    const menuToggle = document.getElementById('menuToggle');
+    const menuDrawer = document.getElementById('menuDrawer');
+    const menuBackdrop = document.getElementById('menuBackdrop');
+
+    function setMenuOpen(isOpen) {
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuDrawer.setAttribute('aria-hidden', String(!isOpen));
+      menuDrawer.classList.toggle('is-open', isOpen);
+      menuBackdrop.classList.toggle('is-open', isOpen);
+    }
+
+    menuToggle.addEventListener('click', () => {
+      const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+      setMenuOpen(!expanded);
+    });
+
+    menuBackdrop.addEventListener('click', () => setMenuOpen(false));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenuOpen(false); });
+
+    function loadDoneIds() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return new Set(Array.isArray(parsed) ? parsed : []);
+      } catch {
+        return new Set();
+      }
+    }
+
+    function saveDoneIds(doneSet) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...doneSet])); } catch {}
+    }
+
+    function getBadgeClass(type) {
+      if (type === 'mix') return 'badge-mix';
+      if (type === 'koujou') return 'badge-koujou';
+      if (type === 'orig') return 'badge-orig';
+      return 'badge-call';
+    }
+
+    function renderPuzzle() {
+      const doneSet = loadDoneIds();
+      const isComplete = doneSet.size === SONGS.length;
+      puzzleStatus.textContent = isComplete
+        ? `🎉 ${doneSet.size} / ${SONGS.length} パズル完成！`
+        : `${doneSet.size} / ${SONGS.length} ピース完成`;
+      puzzleStatus.classList.toggle('is-complete', isComplete);
+      puzzleBoard.classList.toggle('is-complete', isComplete);
+      puzzleGrid.classList.toggle('is-complete', isComplete);
+      puzzleGrid.innerHTML = '';
+
+      SONGS.forEach((song, idx) => {
+        const isDone = doneSet.has(song.id);
+        const piece = JIGSAW_PIECES[idx % JIGSAW_PIECES.length];
+        const shortLabel = `#${idx + 1}`;
+        const subLabel = isDone ? 'DONE!' : '未予習';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `jigsaw-piece ${isDone ? 'is-done' : ''}`;
+        btn.style.setProperty('--piece-fill', piece.color);
+        btn.title = `${song.title}（${isDone ? '予習完了' : '未完了'}）`;
+        btn.setAttribute('aria-label', `${song.title} ${isDone ? '予習完了' : '未予習'}`);
+        btn.innerHTML = `
+          <svg viewBox="0 0 120 100" aria-hidden="true">
+            <path class="piece-shape" d="${piece.path}" />
+            <text class="piece-num" x="${piece.cx}" y="${piece.cy - 6}">${shortLabel}</text>
+            <text class="piece-sub" x="${piece.cx}" y="${piece.cy + 12}">${subLabel}</text>
+          </svg>
+        `;
+        btn.addEventListener('click', () => openSong(song.id));
+        puzzleGrid.appendChild(btn);
+      });
+    }
+
+    function renderSongList() {
+      const doneSet = loadDoneIds();
+      songGrid.innerHTML = '';
+      SONGS.forEach((song, idx) => {
+        const isDone = doneSet.has(song.id);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'song-card';
+        btn.innerHTML = `
+          <span class="song-num">${String(idx + 1).padStart(2, '0')}</span>
+          <div class="song-meta">
+            <div class="song-title">${song.title}</div>
+            <div class="song-sub">${song.album}</div>
+          </div>
+          <span class="song-check ${isDone ? 'is-done' : ''}">${isDone ? '完了' : '予習'}</span>
+          <span class="song-arrow">›</span>
+        `;
+        btn.addEventListener('click', () => openSong(song.id));
+        songGrid.appendChild(btn);
+      });
+    }
+
+    function updateToggleDoneButton() {
+      if (!currentSongId) return;
+      const doneSet = loadDoneIds();
+      const isDone = doneSet.has(currentSongId);
+      toggleDoneBtn.textContent = isDone ? '🧩 予習完了済み（解除）' : '🧩 予習完了にする';
+    }
+
+    function openSong(id) {
+      const song = SONGS.find((s) => s.id === id);
+      if (!song) return;
+
+      setMenuOpen(false);
+      currentSongId = song.id;
+      detailAlbum.textContent = song.album;
+      detailTitle.textContent = song.title;
+      detailDesc.textContent = song.summary;
+      document.getElementById('noteLink').href = song.noteUrl || 'https://note.com/mikapa_callme';
+
+      callTable.innerHTML = '';
+      song.calls.forEach((row) => {
+        const badgeList = Array.isArray(row.badges)
+          ? row.badges
+          : [{ type: row.type, label: row.label }];
+
+        const badgesHtml = badgeList
+          .map((b) => `<span class="call-badge ${getBadgeClass(b.type ?? 'mix')}">${b.label ?? b.text ?? ''}</span>`)
+          .join('');
+
+        const div = document.createElement('div');
+        div.className = 'call-row';
+        div.innerHTML = `
+          <div class="part-label">${row.part ?? ''}</div>
+          <div class="call-body">
+            <div class="badges-row">${badgesHtml}</div>
+            <div class="call-text">${row.text ?? ''}</div>
+            ${row.lines ? `<div class="call-lines">${row.lines}</div>` : ''}
+            ${row.memo ? `<div class="call-memo">${row.memo}</div>` : ''}
+          </div>
+        `;
+        callTable.appendChild(div);
+      });
+
+      updateToggleDoneButton();
+      listView.classList.add('is-hidden');
+      detailView.classList.add('is-active');
+      location.hash = song.id;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showList() {
+      currentSongId = null;
+      detailView.classList.remove('is-active');
+      listView.classList.remove('is-hidden');
+      history.replaceState(null, '', 'Call.html');
+      renderPuzzle();
+      renderSongList();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    backToList.addEventListener('click', showList);
+    toggleDoneBtn.addEventListener('click', () => {
+      if (!currentSongId) return;
+      const doneSet = loadDoneIds();
+      if (doneSet.has(currentSongId)) doneSet.delete(currentSongId);
+      else doneSet.add(currentSongId);
+      saveDoneIds(doneSet);
+      updateToggleDoneButton();
+      renderPuzzle();
+      renderSongList();
+    });
+
+    renderPuzzle();
+    renderSongList();
+
+    const initialHash = location.hash.replace('#', '');
+    if (initialHash) openSong(initialHash);
+  </script>
+</body>
+</html>

@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>メンバー紹介 | 未完成パズル 非公式応援サイト</title>
+  <meta name="description" content="未完成パズル（ミカンセイパズル）全7名のメンバー紹介ページ。担当カラー・基本プロフィール・推しポイント・SNSリンクをまとめた非公式アーカイブ。" />
+
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-soft: #f8f9fd;
+      --ink: #171923;
+      --muted: #5a6275;
+      --line: #e3e7f2;
+      --accent: #3b5bdb;
+      --accent-soft: #eef2ff;
+      --radius-lg: 20px;
+      --radius-md: 16px;
+      --shadow: 0 10px 28px rgba(23, 25, 35, 0.06);
+      --nav-height: 60px;
+      --bottom-nav-height: 66px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+    .unofficial-bar {
+      background: #171923;
+      color: #f1f3f5;
+      font-size: 11px;
+      text-align: center;
+      padding: 6px 12px;
+      letter-spacing: 0.02em;
+      line-height: 1.4;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--nav-height);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1080px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 15px; }
+    .brand-badge {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .menu-toggle:hover, .menu-toggle[aria-expanded="true"] {
+      background: var(--accent-soft);
+      border-color: #bac8ff;
+      color: var(--accent);
+    }
+    .menu-icon { display: inline-flex; flex-direction: column; justify-content: space-between; width: 16px; height: 12px; }
+    .menu-icon span { display: block; width: 100%; height: 2px; border-radius: 2px; background: currentColor; }
+
+    .menu-backdrop {
+      position: fixed; inset: 0; z-index: 35;
+      background: rgba(23, 25, 35, 0.28); backdrop-filter: blur(2px);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+    }
+    .menu-backdrop.is-open { opacity: 1; pointer-events: auto; }
+    .menu-drawer {
+      position: fixed; top: calc(var(--nav-height) + 27px); right: 16px; z-index: 50;
+      width: min(300px, calc(100vw - 32px));
+      background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+      padding: 12px; box-shadow: 0 18px 42px rgba(23, 25, 35, 0.14);
+      opacity: 0; transform: translateY(-8px) scale(0.98); pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .menu-drawer.is-open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+    .menu-drawer-title { font-size: 11px; font-weight: 800; color: var(--muted); padding: 4px 10px 8px; }
+    .menu-list { display: flex; flex-direction: column; gap: 4px; }
+    .menu-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 11px 12px; border-radius: 12px; font-size: 14px; font-weight: 700;
+    }
+    .menu-item:hover { background: var(--accent-soft); color: var(--accent); }
+    .menu-item.is-active { background: var(--accent); color: #ffffff; }
+    .menu-item-left { display: inline-flex; align-items: center; gap: 8px; }
+
+    .container { max-width: 1020px; margin: 0 auto; padding: 16px 14px 96px; }
+    .back-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px; margin-bottom: 12px;
+    }
+    .bar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .back-btn, .action-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 12px; border-radius: 10px;
+      background: var(--surface); border: 1px solid var(--line);
+      font-size: 12.5px; font-weight: 700;
+    }
+    .back-btn:hover, .action-btn:hover {
+      background: var(--accent-soft); border-color: #bac8ff; color: var(--accent);
+    }
+
+    .page-head {
+      background: linear-gradient(135deg, #ffffff 0%, #eef2ff 62%, #fff5f8 100%);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .page-head h1 { margin: 0 0 4px; font-size: clamp(20px, 4vw, 26px); line-height: 1.25; }
+    .page-head p { margin: 0; font-size: 12.5px; color: var(--muted); }
+
+    /* 一覧カード（2-3-2配置） */
+    .member-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .member-card {
+      grid-column: span 2;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--member-color, var(--accent));
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .member-grid .member-card:nth-child(1) { grid-column: 2 / span 2; }
+    .member-grid .member-card:nth-child(2) { grid-column: 4 / span 2; }
+    .member-grid .member-card:nth-child(6) { grid-column: 2 / span 2; }
+    .member-grid .member-card:nth-child(7) { grid-column: 4 / span 2; }
+
+    .member-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--member-color, var(--accent));
+      box-shadow: 0 14px 30px rgba(23, 25, 35, 0.1);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .color-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--member-tint, var(--accent-soft));
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+    .swatch-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--member-color);
+      flex-shrink: 0;
+    }
+    .card-num {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .member-name {
+      margin: 0 0 2px;
+      font-size: 18px;
+      font-weight: 900;
+    }
+    .member-en {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .member-catch {
+      margin: 0 0 6px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .member-desc {
+      margin: 0 0 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .card-foot {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .card-cta {
+      font-weight: 800;
+      color: var(--member-color, var(--accent));
+    }
+
+    /* 同一HTML内の詳細ビュー */
+    .detail-view { display: none; animation: fadeIn 0.16s ease; }
+    .detail-view.is-active { display: block; }
+    .list-view.is-hidden { display: none; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .detail-hero {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 6px solid var(--member-color, var(--accent));
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .detail-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .detail-name { margin: 0; font-size: clamp(24px, 4.5vw, 32px); font-weight: 900; line-height: 1.2; }
+    .detail-en { margin: 2px 0 10px; font-size: 13px; color: var(--muted); font-weight: 700; }
+    .detail-catch {
+      display: inline-block;
+      margin: 0 0 8px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--member-tint, var(--accent-soft));
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .detail-bio { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+    .sns-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .sns-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 800;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .sns-btn:hover {
+      background: var(--accent-soft);
+      border-color: #bac8ff;
+      color: var(--accent);
+    }
+    .sns-btn.is-primary {
+      background: var(--member-tint, var(--accent-soft));
+      border-color: var(--member-color, var(--accent));
+      color: var(--ink);
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .detail-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .detail-card.is-full {
+      grid-column: 1 / -1;
+    }
+    .detail-card h3 {
+      margin: 0 0 10px;
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .profile-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+    }
+    .profile-list li {
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--line);
+    }
+    .profile-list li:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+    .detail-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .detail-list li + li { margin-top: 6px; }
+    .tag-pill {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .member-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+    .switcher-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .switcher-btn.is-current {
+      background: var(--member-color, var(--accent));
+      border-color: var(--member-color, var(--accent));
+      color: #ffffff;
+    }
+
+    .footer {
+      margin-top: 32px; padding: 20px 16px; border-top: 1px solid var(--line);
+      background: var(--surface); text-align: center; font-size: 12px; color: var(--muted);
+    }
+    .bottom-nav {
+      display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+      height: var(--bottom-nav-height); background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(12px); border-top: 1px solid var(--line);
+      grid-template-columns: repeat(5, 1fr);
+    }
+    .bottom-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px; font-size: 10px; font-weight: 700; color: var(--muted);
+    }
+    .bottom-btn.is-active { color: var(--accent); }
+
+    @media (max-width: 860px) {
+      .member-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .member-card,
+      .member-grid .member-card:nth-child(1),
+      .member-grid .member-card:nth-child(2),
+      .member-grid .member-card:nth-child(6),
+      .member-grid .member-card:nth-child(7) {
+        grid-column: span 1;
+      }
+      .member-grid .member-card:nth-child(7) {
+        grid-column: 1 / -1;
+        max-width: 440px;
+        width: 100%;
+        justify-self: center;
+      }
+      .detail-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .member-grid { grid-template-columns: 1fr; }
+      .member-card,
+      .member-grid .member-card:nth-child(7) {
+        grid-column: auto;
+        max-width: none;
+      }
+      .bottom-nav { display: grid; }
+      .footer { padding-bottom: 88px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="unofficial-bar">
+    非公式ファンページです。カードをクリックすると同一ページ内でメンバー詳細ビューに切り替わります。
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="Home.html">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" fill="#3b5bdb" />
+          <circle cx="12" cy="7" r="3" fill="#ffffff" />
+          <circle cx="17" cy="12" r="3" fill="#3b5bdb" />
+        </svg>
+        <span>未完成パズル</span>
+        <span class="brand-badge">MEMBERS</span>
+      </a>
+
+      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="menuDrawer" aria-label="メニューを開く">
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="menu-backdrop" id="menuBackdrop"></div>
+  <aside class="menu-drawer" id="menuDrawer" aria-label="サイトメニュー" aria-hidden="true">
+    <div class="menu-drawer-title">SITE MENU</div>
+    <nav class="menu-list">
+      <a class="menu-item" href="Home.html"><span class="menu-item-left"><span>🏠</span><span>ホーム</span></span><span>›</span></a>
+      <a class="menu-item is-active" href="Members.html"><span class="menu-item-left"><span>👥</span><span>メンバー紹介</span></span><span>›</span></a>
+      <a class="menu-item" href="Call.html"><span class="menu-item-left"><span>📣</span><span>コール表</span></span><span>›</span></a>
+      <a class="menu-item" href="LiveArchive.html"><span class="menu-item-left"><span>📝</span><span>Live Archive</span></span><span>›</span></a>
+      <a class="menu-item" href="Encyclopedia.html"><span class="menu-item-left"><span>📖</span><span>未完成パズル大百科</span></span><span>›</span></a>
+      <a class="menu-item" href="Game.html"><span class="menu-item-left"><span>🎮</span><span>ミニゲーム集</span></span><span>›</span></a>
+      <a class="menu-item" href="https://note.com/mikapa_callme" target="_blank" rel="noopener noreferrer"><span class="menu-item-left"><span>📓</span><span>日記・レポ（note）</span></span><span>↗</span></a>
+    </nav>
+  </aside>
+
+  <main class="container">
+    <div class="back-bar">
+      <button type="button" class="back-btn" id="backActionBtn">← ホームに戻る</button>
+      <div class="bar-actions"></div>
+    </div>
+
+    <!-- 一覧ビュー -->
+    <div class="list-view" id="listView">
+      <div class="page-head">
+        <h1>👥 メンバー紹介</h1>
+        <p>未完成パズル（全7名）のプロフィール一覧です。カードをクリックすると詳細ビューに切り替わります。</p>
+      </div>
+
+      <section class="member-grid" id="memberGrid" aria-label="メンバー一覧"></section>
+    </div>
+
+    <!-- 詳細ビュー（ハッシュ #member-... で切り替え） -->
+    <section class="detail-view" id="detailView" aria-live="polite"></section>
+  </main>
+
+  <footer class="footer">
+    <strong>未完成パズル 非公式ファンページ</strong>（管理人：<a href="https://x.com/HinanoAo" target="_blank" rel="noopener noreferrer">@HinanoAo</a>）<br />
+    当サイトはファン個人による非公式のサイトです。画像・ロゴ・楽曲等の権利は各権利者に帰属します。
+  </footer>
+
+  <nav class="bottom-nav" aria-label="下部ナビゲーション">
+    <a class="bottom-btn" href="Home.html"><span>🏠</span><span>ホーム</span></a>
+    <a class="bottom-btn is-active" href="Members.html"><span>👥</span><span>メンバー</span></a>
+    <a class="bottom-btn" href="Call.html"><span>📣</span><span>コール表</span></a>
+    <a class="bottom-btn" href="Game.html"><span>🎮</span><span>ゲーム</span></a>
+    <a class="bottom-btn" href="LiveArchive.html"><span>📝</span><span>Archive</span></a>
+  </nav>
+
+  <script>
+    const OFFICIAL_MEMBER_URL = 'https://mikanseipuzzle.com/member.html';
+
+    const MEMBERS = [
+      {
+        slug: 'tachibana-saki',
+        num: '01',
+        name: '立花咲希',
+        en: 'Saki Tachibana',
+        color: '赤色',
+        hex: '#e03131',
+        tint: '#fff5f5',
+        catchCopy: 'プロデューサーなのにおっちょこちょいな歌姫',
+        hashtag: '#咲希しか見えない世界線',
+        summary: '赤色担当。泡沫パーティーズと兼任し、未完成パズルをプロデュースする中心的存在。',
+        profileItems: [
+          '名前：立花咲希（たちばな さき）',
+          '担当カラー：赤色',
+          '誕生日：8月18日',
+          '血液型：O型',
+          'MBTI：ENFP',
+          '出身地：福岡県',
+          '好きなご飯：お母さんが作るご飯',
+          '好きなスポーツ：RUN',
+          '特技：メンバーのオフショット撮影 / 根拠のない自信',
+          '趣味：スクイーズ集め',
+          '愛猫：すこさん🐾'
+        ],
+        highlights: [
+          '愛情深くファン思いで、特典会やライブ後の感謝のメッセージを大切にしている。',
+          'おっちょこちょいな一面もありつつ、何事もポジティブに乗り越える明るさが魅力。',
+          '楽曲・衣装・レッスンまで丁寧に育て、メンバーの成長を間近で支えるプレイングプロデューサー。',
+          'ライブ活動に加え、グラビアなど幅広く活動。'
+        ],
+        links: [
+          { label: '公式X (@T_SAKI_0818)', url: 'https://x.com/T_SAKI_0818' },
+          { label: 'Instagram (@t_saki_0818)', url: 'https://www.instagram.com/t_saki_0818/' },
+          { label: 'TikTok (@t_saki_0818)', url: 'https://www.tiktok.com/@t_saki_0818' }
+        ]
+      },
+      {
+        slug: 'sakura-mii',
+        num: '02',
+        name: '桜みぃ',
+        en: 'Mii Sakura',
+        color: 'ピンク色',
+        hex: '#f06595',
+        tint: '#fff0f6',
+        catchCopy: 'みんなの妹',
+        hashtag: '#みぃちゃんはみんなの妹',
+        summary: 'ピンク色担当。甘えん坊で愛らしい妹キャラクターと丁寧なファン対応が魅力。',
+        profileItems: [
+          '名前：桜みぃ（さくら みぃ）',
+          '担当カラー：ピンク色',
+          '誕生日：9月27日',
+          '血液型：O型',
+          'MBTI：ESFP',
+          '出身地：神奈川県',
+          '好きなご飯：おにぎり',
+          '好きなスポーツ：バスケ',
+          '特技：三点倒立',
+          '好きな季節：冬'
+        ],
+        highlights: [
+          '甘えん坊で可愛らしい口調と、「#みぃちゃんはみんなの妹」らしい親しみやすさが最大の魅力。',
+          '明るくポジティブで、動画編集に自分から取り組むなど表現や成長に前向き。',
+          'ファンへの返信が丁寧で温かく、チェキやコスプレなど思い出作りを楽しむタイプ。',
+          'ピンクが映えるビジュアルと、ライブを全力で楽しむ姿勢が印象的。'
+        ],
+        links: [
+          { label: '公式X (@mm___ll_)', url: 'https://x.com/mm___ll_' },
+          { label: 'Instagram (@sakura_mi__)', url: 'https://www.instagram.com/sakura_mi__/' },
+          { label: 'TikTok (@sakura__mi)', url: 'https://www.tiktok.com/@sakura__mi' }
+        ]
+      },
+      {
+        slug: 'hoshino-himeka',
+        num: '03',
+        name: '星野ひめか',
+        en: 'Himeka Hoshino',
+        color: '黄色',
+        hex: '#eab308',
+        tint: '#fefce8',
+        catchCopy: '元気いっぱい！最小、最年少のひめたん',
+        hashtag: '#ひめに秘めた思い',
+        summary: '黄色担当。元気いっぱいの最年少メンバーで、キレのあるダンスが持ち味。',
+        profileItems: [
+          '名前：星野ひめか（ほしの ひめか）',
+          '担当カラー：黄色',
+          '誕生日：11月28日',
+          '血液型：AB型',
+          'MBTI：ENFP',
+          '出身地：愛知県',
+          '好きなご飯：かつおぶし、砂肝、いちご、ミルク',
+          '好きなスポーツ：水泳',
+          '特技：食べること、ダンス、変顔',
+          '好きなもの：K-POPアイドル、中日ドラゴンズ、香水、ブルーロック、ダンス'
+        ],
+        highlights: [
+          'グループ最年少の明るいキャラクターで、素直な言葉選びと親しみやすさが魅力。',
+          'ダンスを得意としており、ステージ上でのエネルギッシュなパフォーマンスが見どころ。',
+          'ライブや配信・特典会でファンとの交流を大切にし、黄色のペンライトに大きく応えてくれる。',
+          '大きなステージや夢に向かってひたむきに挑戦し続ける姿勢が応援したくなる存在。'
+        ],
+        links: [
+          { label: '公式X (@h_himeka1128)', url: 'https://x.com/h_himeka1128' },
+          { label: 'Instagram (@h_himeka1128)', url: 'https://www.instagram.com/h_himeka1128/' },
+          { label: 'TikTok (@h_himeka1128)', url: 'https://www.tiktok.com/@h_himeka1128' }
+        ]
+      },
+      {
+        slug: 'yuhi-ayane',
+        num: '04',
+        name: '夕陽あやね',
+        en: 'Ayane Yuhi',
+        color: 'オレンジ色',
+        hex: '#fd7e14',
+        tint: '#fff4e6',
+        catchCopy: 'おしゃべりムードメーカー',
+        hashtag: '#夕陽に好きと言う日',
+        summary: 'オレンジ色担当。明るいムードメーカーでありながら、豊かな歌声とのギャップが魅力。',
+        profileItems: [
+          '名前：夕陽あやね（ゆうひ あやね）',
+          '担当カラー：オレンジ色',
+          '誕生日：10月4日',
+          '血液型：AB型',
+          'MBTI：ESFJ',
+          '出身地：東京都',
+          '身長：162cm',
+          '利き手：左利き',
+          '好きなご飯：オムライス',
+          '好きなスポーツ：ボウリング',
+          '特技：早寝早起き',
+          '好きなもの：甘いもの（甘党）'
+        ],
+        highlights: [
+          '普段はよく話す明るいムードメーカーなのに、ステージでは歌い上げる歌声とのギャップが大きな武器。',
+          '負けず嫌いでレッスンにもSNSにも全力で取り組む頑張り屋な一面。',
+          '「おはね☀️🫧」の挨拶や笑顔でファンを元気にする、優しくて親しみやすい存在。',
+          '特典会や撮影会など、ファンと過ごす時間を大切にする丁寧なコミュニケーションが魅力。'
+        ],
+        links: [
+          { label: '公式X (@ayane_amatou)', url: 'https://x.com/ayane_amatou' },
+          { label: 'Instagram (@ayane_amatou)', url: 'https://www.instagram.com/ayane_amatou/' },
+          { label: 'TikTok (@ayane_amatou)', url: 'https://www.tiktok.com/@ayane_amatou' }
+        ]
+      },
+      {
+        slug: 'hino-sara',
+        num: '05',
+        name: '日乃さら',
+        en: 'Sara Hinano',
+        color: '緑色',
+        hex: '#2f9e44',
+        tint: '#ebfbee',
+        catchCopy: 'ハイテンションベビーフェイス',
+        hashtag: '#さらにすきなの',
+        summary: '緑色担当。黒髪ボブと笑顔が武器で、明るく前向きなエネルギーにあふれた存在。',
+        profileItems: [
+          '名前：日乃さら（ひなの さら）',
+          '愛称：さら',
+          '担当カラー：緑色',
+          '誕生日：6月15日',
+          '血液型：不明',
+          'MBTI：ESFP',
+          '出身地：東京都',
+          '好きなご飯：タコライス・牛タン・納豆巻き',
+          '好きなスポーツ：バドミントン',
+          '特技：いっぱい食べれるし寝れる',
+          '外見の特徴：黒髪ボブ・ベビーフェイス'
+        ],
+        highlights: [
+          '「ハイテンションベビーフェイス」のキャッチコピー通り、元気いっぱいの笑顔と明るさが魅力。',
+          'ファンやメンバーへの感謝をまっすぐに言葉にし、特典会や配信での近い距離感を大切にしている。',
+          '歌やダンスのレベルアップへの意欲が高く、全力でステージにぶつかる姿勢が印象的。',
+          'ゴンチャ好きなど親しみやすい日常感も人気のポイント。'
+        ],
+        links: [
+          { label: '公式X (@hinano_sara)', url: 'https://x.com/hinano_sara' },
+          { label: 'Instagram (@hinano_sara_)', url: 'https://www.instagram.com/hinano_sara_/' },
+          { label: 'TikTok (@hinanosaranano)', url: 'https://www.tiktok.com/@hinanosaranano' }
+        ]
+      },
+      {
+        slug: 'hazuki-rio',
+        num: '06',
+        name: '葉月りお',
+        en: 'Rio Hazuki',
+        color: '紫色',
+        hex: '#7950f2',
+        tint: '#f3f0ff',
+        catchCopy: 'グループ１の高身長',
+        hashtag: '#りおちの沼日記',
+        summary: '紫色担当。167cmのスタイルと、ファンをしっかり見つけて寄り添う視線・トーク力が魅力。',
+        profileItems: [
+          '名前：葉月りお（はづき りお）',
+          '愛称：りおち',
+          '担当カラー：紫色',
+          '誕生日：2月10日',
+          '血液型：不明',
+          'MBTI：ISFP',
+          '出身地：埼玉県',
+          '身長：167cm',
+          '好きなご飯：お寿司',
+          '好きなスポーツ：バドミントン',
+          '特技：ライブで自分の事見てくれてる人見つけること',
+          '好きなもの：サンリオのばつ丸くん'
+        ],
+        highlights: [
+          'グループ随一の高身長（167cm）で、衣装や私服の全身スタイルが映える存在。',
+          'ライブ中にファンをしっかり見つけてくれる視線と、おしゃべりで褒め上手なトーク力が魅力。',
+          '配信や撮影会・特典会でも距離が近く、安心して会話を楽しめる雰囲気。',
+          'ばつ丸くん好きの可愛らしい一面と、悔しさをバネに前向きに挑む芯の強さを併せ持つ。'
+        ],
+        links: [
+          { label: '公式X (@hajuhaju_rio)', url: 'https://x.com/hajuhaju_rio' },
+          { label: 'Instagram (@rinyan_._._)', url: 'https://www.instagram.com/rinyan_._._/' },
+          { label: 'TikTok (@hajuhaju_rio)', url: 'https://www.tiktok.com/@hajuhaju_rio' }
+        ]
+      },
+      {
+        slug: 'takemoto-shiori',
+        num: '07',
+        name: '竹本しおり',
+        en: 'Shiori Takemoto',
+        color: '水色',
+        hex: '#22b8cf',
+        tint: '#e3fafc',
+        catchCopy: 'マイペース無邪気にゃんこ',
+        hashtag: '#本に挟むしおり',
+        summary: '水色担当。ゆるかわなにゃんこ感と、ファン一人ひとりに寄り添う温かさが魅力。',
+        profileItems: [
+          '名前：竹本しおり（たけもと しおり）',
+          '担当カラー：水色',
+          '誕生日：9月19日',
+          '血液型：A型',
+          'MBTI：ISFP-T',
+          '出身地：山口県',
+          '好きなご飯：シチュー',
+          '好きなスポーツ：バドミントン・サッカー',
+          '特技：キャラや人物のモノマネ'
+        ],
+        highlights: [
+          '無邪気でマイペースなにゃんこ系キャラと、ゆるく可愛い話し方が最大の魅力。',
+          '水色や白が映えるビジュアルと、ちょっと天然でほのぼのした愛らしさが人気。',
+          '特典会や日々の発信で感謝を素直に伝え、「推しと近い」感覚を楽しめるファン思いな性格。',
+          'ステージを全力で楽しむ姿勢と、メンバー同士の仲の良さも光る存在。'
+        ],
+        links: [
+          { label: '公式X (@shionyan_nya)', url: 'https://x.com/shionyan_nya' },
+          { label: 'Instagram (@suimin_nemumu)', url: 'https://www.instagram.com/suimin_nemumu/' },
+          { label: 'TikTok (@nya_x_ngoro)', url: 'https://www.tiktok.com/@nya_x_ngoro' }
+        ]
+      }
+    ];
+
+    const menuToggle = document.getElementById('menuToggle');
+    const menuDrawer = document.getElementById('menuDrawer');
+    const menuBackdrop = document.getElementById('menuBackdrop');
+    function setMenuOpen(open) {
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuDrawer.setAttribute('aria-hidden', String(!open));
+      menuDrawer.classList.toggle('is-open', open);
+      menuBackdrop.classList.toggle('is-open', open);
+    }
+    menuToggle.addEventListener('click', () => setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true'));
+    menuBackdrop.addEventListener('click', () => setMenuOpen(false));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenuOpen(false); });
+
+    const memberGrid = document.getElementById('memberGrid');
+    const listView = document.getElementById('listView');
+    const detailView = document.getElementById('detailView');
+    const backActionBtn = document.getElementById('backActionBtn');
+
+    memberGrid.innerHTML = MEMBERS.map((m) => `
+      <button
+        type="button"
+        class="member-card"
+        data-slug="${m.slug}"
+        style="--member-color:${m.hex}; --member-tint:${m.tint};"
+        aria-label="${m.name}（${m.color}担当）の詳細を見る"
+      >
+        <div class="card-top">
+          <span class="color-badge"><span class="swatch-dot"></span>${m.color}担当</span>
+          <span class="card-num">#${m.num}</span>
+        </div>
+        <h2 class="member-name">${m.name}</h2>
+        <div class="member-en">${m.en}</div>
+        <p class="member-catch">${m.catchCopy}</p>
+        <p class="member-desc">${m.summary}</p>
+        <div class="card-foot">
+          <span>プロフィール詳細</span>
+          <span class="card-cta">見る →</span>
+        </div>
+      </button>
+    `).join('');
+
+    function renderView() {
+      const hash = window.location.hash || '';
+      const match = hash.startsWith('#member-')
+        ? MEMBERS.find((m) => `member-${m.slug}` === hash.slice(1))
+        : null;
+
+      if (!match) {
+        listView.classList.remove('is-hidden');
+        detailView.classList.remove('is-active');
+        detailView.innerHTML = '';
+        backActionBtn.textContent = '← ホームに戻る';
+        return;
+      }
+
+      listView.classList.add('is-hidden');
+      detailView.classList.add('is-active');
+      backActionBtn.textContent = '← メンバー一覧へ戻る';
+
+      const switcherHtml = MEMBERS.map((m) => {
+        const current = m.slug === match.slug;
+        return `<button type="button" class="switcher-btn ${current ? 'is-current' : ''}" style="--member-color:${m.hex};" data-slug="${m.slug}">${m.name}</button>`;
+      }).join('');
+
+      const profileListHtml = match.profileItems.map((item) => `<li>${item}</li>`).join('');
+      const highlightsHtml = match.highlights.map((item) => `<li>${item}</li>`).join('');
+      const snsHtml = match.links.map((link) => `
+        <a class="sns-btn" href="${link.url}" target="_blank" rel="noopener noreferrer">
+          <span>${link.label}</span>
+          <span>↗</span>
+        </a>
+      `).join('');
+
+      detailView.innerHTML = `
+        <div class="detail-hero" style="--member-color:${match.hex}; --member-tint:${match.tint};">
+          <div class="detail-meta-row">
+            <span class="color-badge" style="background:${match.tint};"><span class="swatch-dot" style="background:${match.hex};"></span>${match.color}担当</span>
+            <span class="card-num">#${match.num}</span>
+          </div>
+          <h1 class="detail-name">${match.name}</h1>
+          <div class="detail-en">${match.en}</div>
+          <div class="detail-catch">${match.catchCopy}</div>
+          <p class="detail-bio">${match.summary}</p>
+          <div class="sns-row">
+            <a class="sns-btn is-primary" href="${OFFICIAL_MEMBER_URL}" target="_blank" rel="noopener noreferrer">
+              <span>公式メンバーページ</span>
+              <span>↗</span>
+            </a>
+            ${snsHtml}
+          </div>
+          <div class="member-switcher">${switcherHtml}</div>
+        </div>
+
+        <div class="detail-grid">
+          <div class="detail-card">
+            <h3>📋 基本プロフィール</h3>
+            <ul class="profile-list">${profileListHtml}</ul>
+            <span class="tag-pill">${match.hashtag}</span>
+          </div>
+          <div class="detail-card">
+            <h3>✨ 推しポイント・魅力</h3>
+            <ul class="detail-list">${highlightsHtml}</ul>
+          </div>
+        </div>
+      `;
+
+      detailView.querySelectorAll('.switcher-btn').forEach((btn) => {
+        btn.addEventListener('click', () => openMember(btn.dataset.slug));
+      });
+    }
+
+    function openMember(slug) {
+      window.location.hash = `member-${slug}`;
+      renderView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    memberGrid.querySelectorAll('.member-card').forEach((btn) => {
+      btn.addEventListener('click', () => openMember(btn.dataset.slug));
+    });
+
+    backActionBtn.addEventListener('click', () => {
+      if (window.location.hash.startsWith('#member-')) {
+        history.pushState('', document.title, window.location.pathname + window.location.search);
+        renderView();
+      } else {
+        window.location.href = 'Home.html';
+      }
+    });
+
+    window.addEventListener('hashchange', renderView);
+    renderView();
+  </script>
+</body>
+</html>

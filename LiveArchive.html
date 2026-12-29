@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Archive | 未完成パズル 非公式応援サイト</title>
+  <meta name="description" content="未完成パズル（ミカンセイパズル）の非公式応援サイト・Live Archive。実施済みライブ回数、披露曲TOP6、月間披露曲数グラフ、過去のセトリ履歴。" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Live Archive | 未完成パズル 非公式応援サイト" />
+  <meta property="og:description" content="過去のライブ履歴とセットリスト（M1〜Mn / En1〜）、披露曲ランキング・月間推移を確認できる非公式アーカイブ。" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-soft: #f8f9fd;
+      --ink: #171923;
+      --muted: #5a6275;
+      --line: #e3e7f2;
+      --accent: #3b5bdb;
+      --accent-soft: #eef2ff;
+      --ticket-gold: #b45309;
+      --ticket-gold-soft: #fef3c7;
+      --success: #087f5b;
+      --success-soft: #e6fcf5;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow: 0 10px 28px rgba(23, 25, 35, 0.06);
+      --nav-height: 60px;
+      --bottom-nav-height: 66px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      line-height: 1.5; -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; color: inherit; }
+    button { background: none; border: 0; cursor: pointer; }
+
+    .unofficial-bar {
+      background: #171923;
+      color: #f1f3f5;
+      font-size: 11px;
+      text-align: center;
+      padding: 6px 12px;
+      letter-spacing: 0.03em;
+      line-height: 1.4;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 40; height: var(--nav-height);
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner { max-width: 1080px; height: 100%; margin: 0 auto; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 15px; letter-spacing: 0.01em; }
+    .brand-badge {
+      font-size: 10px; font-weight: 800; color: var(--ticket-gold);
+      background: var(--ticket-gold-soft); border: 1px solid #fcd34d;
+      padding: 2px 8px; border-radius: 999px; letter-spacing: 0.05em;
+    }
+
+    .menu-toggle { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: 13px; font-weight: 800; color: var(--ink); transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease; }
+    .menu-toggle:hover, .menu-toggle[aria-expanded="true"] { background: var(--accent-soft); border-color: #bac8ff; color: var(--accent); }
+    .menu-icon { display: inline-flex; flex-direction: column; justify-content: space-between; width: 16px; height: 12px; }
+    .menu-icon span { display: block; width: 100%; height: 2px; border-radius: 2px; background: currentColor; transition: transform 0.2s ease, opacity 0.2s ease; }
+    .menu-toggle[aria-expanded="true"] .menu-icon span:nth-child(1) { transform: translateY(5px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] .menu-icon span:nth-child(2) { opacity: 0; }
+    .menu-toggle[aria-expanded="true"] .menu-icon span:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
+
+    .menu-backdrop { position: fixed; inset: 0; z-index: 35; background: rgba(23, 25, 35, 0.28); backdrop-filter: blur(2px); opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
+    .menu-backdrop.is-open { opacity: 1; pointer-events: auto; }
+    .menu-drawer { position: fixed; top: calc(var(--nav-height) + 27px); right: 16px; z-index: 50; width: min(300px, calc(100vw - 32px)); background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 12px; box-shadow: 0 18px 42px rgba(23, 25, 35, 0.14); opacity: 0; transform: translateY(-8px) scale(0.98); pointer-events: none; transition: opacity 0.18s ease, transform 0.18s ease; }
+    .menu-drawer.is-open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+    .menu-drawer-title { font-size: 11px; font-weight: 800; color: var(--muted); padding: 4px 10px 8px; letter-spacing: 0.04em; }
+    .menu-list { display: flex; flex-direction: column; gap: 4px; }
+    .menu-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 11px 12px; border-radius: 12px; font-size: 14px; font-weight: 700; color: var(--ink); text-align: left; transition: background 0.15s ease, color 0.15s ease; }
+    .menu-item:hover { background: var(--accent-soft); color: var(--accent); }
+    .menu-item.is-active { background: var(--accent); color: #ffffff; }
+    .menu-item-left { display: inline-flex; align-items: center; gap: 8px; }
+
+    .container { max-width: 980px; margin: 0 auto; padding: 16px 14px 96px; }
+    .back-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .back-btn, .action-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); font-size: 12.5px; font-weight: 700; color: var(--ink); }
+    .back-btn:hover, .action-btn:hover { background: var(--accent-soft); border-color: #bac8ff; color: var(--accent); }
+
+    /* チケット風ヘッダー（ミシン目・半券スタブ） */
+    .ticket-head {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      background: var(--surface);
+      border: 1.5px solid var(--ink);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .ticket-head-main {
+      padding: 18px 22px;
+      background: linear-gradient(125deg, #ffffff 0%, #fffbeb 55%, #eef2ff 100%);
+    }
+    .ticket-kicker {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 10.5px; font-weight: 900; letter-spacing: 0.12em;
+      color: var(--ticket-gold); text-transform: uppercase; margin-bottom: 4px;
+    }
+    .ticket-head h1 { margin: 0 0 4px; font-size: clamp(20px, 4vw, 26px); line-height: 1.25; }
+    .ticket-head p { margin: 0; font-size: 12.5px; color: var(--muted); }
+    .ticket-head-stub {
+      position: relative;
+      width: 158px;
+      padding: 16px 18px;
+      background: linear-gradient(160deg, var(--accent) 0%, #4b6be8 100%);
+      color: #ffffff;
+      border-left: 2px dashed rgba(255, 255, 255, 0.7);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .ticket-head-stub::before,
+    .ticket-head-stub::after {
+      content: "";
+      position: absolute;
+      left: -8px;
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: var(--bg);
+    }
+    .ticket-head-stub::before { top: -8px; }
+    .ticket-head-stub::after { bottom: -8px; }
+    .stub-label { font-size: 10px; font-weight: 800; letter-spacing: 0.12em; color: #fef3c7; }
+    .stub-year { font-size: 26px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+    .last-updated {
+      display: inline-flex; align-items: center; gap: 5px;
+      margin-top: 10px; padding: 3px 10px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--line);
+      font-size: 11.5px; font-weight: 700; color: var(--muted);
+    }
+
+    .dashboard { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .dash-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 14px 16px; box-shadow: var(--shadow); }
+    .kpi-card { grid-column: span 4; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; border-top: 3px solid var(--ink); }
+    .kpi-label { font-size: 11.5px; font-weight: 800; color: var(--muted); }
+    .kpi-value { font-size: clamp(26px, 4.5vw, 34px); font-weight: 900; line-height: 1.1; color: var(--accent); }
+    .kpi-sub { font-size: 11.5px; color: var(--muted); }
+    .chart-card { grid-column: span 8; border-top: 3px solid var(--accent); }
+    .ranking-card { grid-column: span 12; }
+    .card-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .card-title { font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+    .card-meta { font-size: 11px; font-weight: 700; color: var(--muted); background: var(--surface-soft); border: 1px solid var(--line); padding: 2px 8px; border-radius: 999px; }
+    .chart-wrap { background: var(--surface-soft); border: 1px solid var(--line); border-radius: 10px; padding: 8px 8px 4px; }
+    .line-chart { width: 100%; height: auto; display: block; }
+    .chart-tooltip { margin-top: 6px; font-size: 11.5px; color: var(--muted); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+
+    /* 参戦チェック集計カード（年別プルダウン対応・半券風） */
+    .my-stats-card {
+      grid-column: span 12;
+      position: relative;
+      background: linear-gradient(180deg, #ffffff 0%, #fffdf7 100%);
+      border: 1.5px solid var(--accent);
+      border-left: 6px solid var(--accent);
+    }
+    .my-title-wrap {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .year-select {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .my-stats-desc {
+      margin: 0 0 12px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px dashed #93a8f8;
+      font-size: 12px;
+      color: #24357a;
+      line-height: 1.55;
+    }
+    .my-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .my-stat-box {
+      background: var(--surface);
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 14px;
+      min-width: 0;
+    }
+    .my-stat-label { font-size: 10.5px; font-weight: 900; color: var(--ticket-gold); letter-spacing: 0.06em; margin-bottom: 4px; }
+    .my-stat-value { font-size: 18px; font-weight: 900; color: var(--ink); line-height: 1.3; word-break: break-word; }
+    .my-stat-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .my-song-list {
+      margin: 6px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .my-song-list li { display: flex; align-items: baseline; gap: 6px; line-height: 1.35; }
+    .my-rank-tag {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 1px 6px; border-radius: 4px;
+      background: var(--accent-soft); color: var(--accent);
+      font-size: 10.5px; font-weight: 900; flex-shrink: 0;
+    }
+    .my-actions { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .mini-btn {
+      padding: 6px 11px; border-radius: 8px;
+      background: var(--surface); border: 1px solid var(--line);
+      font-size: 11.5px; font-weight: 800; color: var(--muted);
+    }
+    .mini-btn:hover { background: var(--accent-soft); border-color: #bac8ff; color: var(--accent); }
+    .mini-btn.is-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .mini-btn.is-primary:hover { opacity: 0.92; color: #fff; }
+    .mini-btn.is-x {
+      background: #171923;
+      border-color: #171923;
+      color: #ffffff;
+    }
+    .mini-btn.is-x:hover { opacity: 0.88; color: #ffffff; }
+
+    .ranking-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .rank-item { display: flex; align-items: center; gap: 8px; padding: 9px 11px; border-radius: 10px; background: var(--surface-soft); border: 1px solid var(--line); transition: border-color 0.14s ease, background 0.14s ease; }
+    .rank-item:hover { border-color: #bac8ff; background: var(--surface); }
+    .rank-badge { width: 24px; height: 24px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 900; background: var(--accent-soft); color: var(--accent); flex-shrink: 0; }
+    .rank-badge.is-top1 { background: #fef3c7; color: #b45309; }
+    .rank-badge.is-top2 { background: #eef2ff; color: #3b5bdb; }
+    .rank-badge.is-top3 { background: #e6fcf5; color: #087f5b; }
+    .rank-info { min-width: 0; flex: 1; }
+    .rank-song { font-size: 13px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rank-count { font-size: 10.5px; color: var(--muted); }
+
+    .filter-bar { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 10px 12px; margin-bottom: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; box-shadow: var(--shadow); }
+    .filter-input, .filter-select { height: 38px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface-soft); font-size: 13px; color: var(--ink); }
+    .filter-input { flex: 1; min-width: 180px; }
+    .filter-check {
+      display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 11px;
+      border-radius: 9px; border: 1px solid var(--line); background: var(--surface-soft);
+      font-size: 12.5px; font-weight: 800; cursor: pointer; user-select: none;
+    }
+    .filter-check input { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
+    .toolbar-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .io-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+    .io-btn { padding: 6px 11px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); font-size: 12px; font-weight: 700; color: var(--muted); }
+    .io-btn:hover { background: var(--accent-soft); border-color: #bac8ff; color: var(--accent); }
+    .count-label { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+
+    .archive-table-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); box-shadow: var(--shadow); overflow-x: auto; overflow-y: auto; max-height: 68vh; -webkit-overflow-scrolling: touch; }
+    .archive-table { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 730px; font-size: 12.5px; }
+    .archive-table thead th { position: sticky; top: 0; z-index: 10; background: #eef2ff; border-bottom: 1.5px solid var(--line); color: var(--ink); font-size: 11px; font-weight: 800; text-align: left; padding: 9px 10px; white-space: nowrap; }
+    .archive-row { border-bottom: 1px solid var(--line); transition: background 0.12s ease; }
+    .archive-row:last-child { border-bottom: 0; }
+    .archive-row:hover { background: #f7f8fc; }
+    .archive-row.is-attended { background: #fffbeb; }
+    .archive-row td { padding: 8px 10px; vertical-align: top; }
+
+    .col-check { width: 52px; text-align: center !important; vertical-align: middle !important; }
+    .attend-checkbox { width: 19px; height: 19px; accent-color: var(--accent); cursor: pointer; vertical-align: middle; }
+
+    .status-badge { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 800; white-space: nowrap; border: 1px solid transparent; }
+    .status-badge.is-past { background: #f1f3f5; color: #495057; border-color: #dee2e6; }
+    .status-badge.is-upcoming { background: #fef3c7; color: #b45309; border-color: #fcd34d; }
+    .col-status { width: 72px; white-space: nowrap; }
+    .col-date { width: 96px; font-variant-numeric: tabular-nums; font-weight: 800; color: var(--accent); white-space: nowrap; font-size: 12px; }
+    .col-title { max-width: 240px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .col-venue { width: 148px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12px; }
+    .col-count { width: 78px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--muted); font-size: 11.5px; }
+
+    .setlist-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; line-height: 1.35; }
+    .stage-divider { display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); font-size: 10px; font-weight: 800; white-space: nowrap; }
+    .song-chip { display: inline-flex; align-items: center; gap: 3px; padding: 2px 6px; border-radius: 6px; background: var(--surface-soft); border: 1px solid var(--line); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+    .song-chip.is-link:hover { background: var(--accent-soft); border-color: #bac8ff; color: var(--accent); }
+    .chip-m { color: var(--accent); font-size: 10px; font-weight: 900; }
+    .chip-en { background: #f3f0ff; border-color: #d0bfff; }
+    .chip-en .chip-m { color: #5f3dc4; }
+
+    .empty-state { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 24px 16px; text-align: center; color: var(--muted); font-size: 13px; }
+    .footer { margin-top: 32px; padding: 20px 16px; border-top: 2px dashed #cbd5e1; background: var(--surface); text-align: center; font-size: 12px; color: var(--muted); }
+    .bottom-nav { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; height: var(--bottom-nav-height); background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(12px); border-top: 1px solid var(--line); grid-template-columns: repeat(5, 1fr); }
+    .bottom-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 10px; font-weight: 700; color: var(--muted); }
+    .bottom-btn.is-active { color: var(--accent); }
+
+    .pos-card { grid-column: span 12; }
+    .pos-controls { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+    .pos-tab { padding: 6px 11px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface-soft); font-size: 11.5px; font-weight: 800; color: var(--muted); transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease; }
+    .pos-tab:hover { background: var(--accent-soft); border-color: #bac8ff; color: var(--accent); }
+    .pos-tab.is-active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .pos-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .pos-item { padding: 9px 11px; border-radius: 10px; background: var(--surface-soft); border: 1px solid var(--line); }
+    .pos-item-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+    .pos-song { font-size: 12.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pos-rate { font-size: 11px; font-weight: 800; color: var(--accent); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .pos-bar-track { height: 5px; border-radius: 999px; background: #e3e7f2; overflow: hidden; }
+    .pos-bar-fill { height: 100%; border-radius: 999px; background: var(--accent); }
+
+    @media (max-width: 820px) {
+      .ticket-head { grid-template-columns: 1fr; }
+      .ticket-head-stub {
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        border-left: 0;
+        border-top: 2px dashed rgba(255, 255, 255, 0.7);
+        padding: 12px 18px;
+      }
+      .ticket-head-stub::before,
+      .ticket-head-stub::after { display: none; }
+      .pos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-card, .chart-card { grid-column: span 12; }
+      .ranking-grid, .my-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .container { padding: 14px 12px 96px; }
+      .ticket-head-main { padding: 16px; }
+      .pos-grid { grid-template-columns: 1fr; }
+      .ranking-grid, .my-stats-grid { grid-template-columns: 1fr; }
+      .filter-input { min-width: 100%; }
+      .filter-select, .filter-check { flex: 1 1 auto; justify-content: center; }
+      .back-btn, .action-btn, .mini-btn, .io-btn { min-height: 38px; }
+      .bottom-nav { display: grid; }
+      .footer { padding-bottom: 92px; }
+      .archive-table thead th { top: 0; }
+      .archive-table-wrap { max-height: 62vh; }
+    }
+  </style>
+</head>
+<body>
+  <div class="unofficial-bar">
+    非公式ファンページです。実施済／予定の表示に対応しており、アーカイブは月末更新です。
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="Home.html">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" fill="#3b5bdb" />
+          <circle cx="12" cy="7" r="3" fill="#ffffff" />
+          <circle cx="17" cy="12" r="3" fill="#3b5bdb" />
+        </svg>
+        <span>未完成パズル</span>
+        <span class="brand-badge">ARCHIVE</span>
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-expanded="false"
+        aria-controls="menuDrawer"
+        aria-label="メニューを開く"
+      >
+        <span class="menu-icon" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span>Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="menu-backdrop" id="menuBackdrop"></div>
+
+  <aside class="menu-drawer" id="menuDrawer" aria-label="サイトメニュー" aria-hidden="true">
+    <div class="menu-drawer-title">SITE MENU</div>
+    <nav class="menu-list">
+      <a class="menu-item" href="Home.html">
+        <span class="menu-item-left"><span>🏠</span><span>ホーム</span></span>
+        <span>›</span>
+      </a>
+      <a class="menu-item" href="Members.html">
+        <span class="menu-item-left"><span>👥</span><span>メンバー紹介</span></span>
+        <span>›</span>
+      </a>
+      <a class="menu-item" href="Call.html">
+        <span class="menu-item-left"><span>📣</span><span>コール表</span></span>
+        <span>›</span>
+      </a>
+      <a class="menu-item is-active" href="LiveArchive.html">
+        <span class="menu-item-left"><span>📝</span><span>Live Archive</span></span>
+        <span>›</span>
+      </a>
+      <a class="menu-item" href="Encyclopedia.html">
+        <span class="menu-item-left"><span>📖</span><span>未完成パズル大百科</span></span>
+        <span>›</span>
+      </a>
+      <a class="menu-item" href="Game.html">
+        <span class="menu-item-left"><span>🎮</span><span>ミニゲーム集</span></span>
+        <span>›</span>
+      </a>
+      <a class="menu-item" href="https://note.com/mikapa_callme" target="_blank" rel="noopener noreferrer">
+        <span class="menu-item-left"><span>📓</span><span>日記・レポ（note）</span></span>
+        <span>↗</span>
+      </a>
+    </nav>
+  </aside>
+
+  <main class="container">
+    <div class="back-bar">
+      <a class="back-btn" href="Home.html">← ホームに戻る</a>
+      <a class="action-btn" href="Call.html">📣 コール表へ</a>
+    </div>
+
+    <div class="ticket-head">
+      <div class="ticket-head-main">
+        <div class="ticket-kicker">🎫 LIVE TICKET ARCHIVE</div>
+        <h1>🗂️ Live Archive</h1>
+        <p>実施済みライブの集計ダッシュボードと、過去のセットリスト履歴（M1〜Mn／アンコールあり）をまとめた非公式アーカイブです。</p>
+        <p>※セットリストはその回の全披露曲が確認できたもののみ集計しています。</p>
+        <div class="last-updated" id="lastUpdatedBadge">🕒 最終更新日：2026-12-24</div>
+      </div>
+      <div class="ticket-head-stub" aria-hidden="true">
+        <span class="stub-label">ADMIT ONE</span>
+        <span class="stub-year" id="stubYearText">2026</span>
+        <span style="font-size:10.5px; color:#fef3c7; font-weight:700;">LOCAL PASS</span>
+      </div>
+    </div>
+
+    <section class="dashboard" aria-label="ライブ集計ダッシュボード">
+      <!-- 年別プルダウン対応 参戦チェック集計（DB不使用・localStorage保存） -->
+      <div class="dash-card my-stats-card" aria-label="自分の参戦集計">
+        <div class="card-head">
+          <div class="my-title-wrap">
+            <div class="card-title">🎟️ 自分の参戦集計</div>
+            <select id="myYearSelect" class="year-select" aria-label="集計する年を選択"></select>
+          </div>
+          <div class="my-actions">
+            <span class="card-meta" id="mySetlistMeta">セトリ集計：0公演</span>
+            <button type="button" class="mini-btn is-x" id="shareToXBtn">𝕏 投稿する</button>
+            <button type="button" class="mini-btn is-primary" id="copyMySummaryBtn">結果をコピー</button>
+            <button type="button" class="mini-btn" id="clearMyAttendanceBtn">この年を解除</button>
+          </div>
+        </div>
+        <p class="my-stats-desc">
+          上のプルダウンで年を選ぶと、その年の参戦現場数・最多会場・よく聴いた曲を自動集計します。下のライブ一覧の「参戦」チェックはデータベースを使わず、お使いのブラウザ（localStorage）にのみ保存されます。セトリ未登録の現場は曲数集計には含まれません。
+        </p>
+        <div class="my-stats-grid">
+          <div class="my-stat-box">
+            <div class="my-stat-label">ATTENDED / 参戦現場数</div>
+            <div class="my-stat-value" id="myLiveCount">0現場</div>
+            <div class="my-stat-sub" id="myLiveSub">全0件中 0%</div>
+          </div>
+          <div class="my-stat-box">
+            <div class="my-stat-label">TOP VENUE / 一番多い会場</div>
+            <div class="my-stat-value" id="myTopVenue">-</div>
+            <div class="my-stat-sub" id="myTopVenueSub">一覧でチェックすると集計</div>
+          </div>
+          <div class="my-stat-box">
+            <div class="my-stat-label">MOST HEARD / よく聴いた曲</div>
+            <ul class="my-song-list" id="myTopSongs">
+              <li>一覧でチェックすると集計</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-card kpi-card">
+        <div class="kpi-label" id="kpiLivesLabel">登録ライブ数</div>
+        <div class="kpi-value" id="kpiLives">0件</div>
+        <div class="kpi-sub" id="kpiSongsTotal">実施済 0件 / 予定 0件</div>
+      </div>
+
+      <div class="dash-card chart-card">
+        <div class="card-head">
+          <div class="card-title">📈 月間披露曲数の推移</div>
+          <div class="card-meta">折れ線グラフ</div>
+        </div>
+        <div class="chart-wrap">
+          <svg class="line-chart" id="monthlyChart" viewBox="0 0 600 175" role="img" aria-label="月間披露曲数の折れ線グラフ"></svg>
+        </div>
+        <div class="chart-tooltip">
+          <span id="chartSelected">点をクリック／タップで詳細を表示</span>
+          <span id="chartRange">-</span>
+        </div>
+      </div>
+
+      <div class="dash-card ranking-card">
+        <div class="card-head">
+          <div class="card-title">🏆 披露曲ランキング（TOP 6）</div>
+          <div class="card-meta" id="rankingMeta">アーカイブ集計</div>
+        </div>
+        <div class="ranking-grid" id="rankingGrid"></div>
+      </div>
+
+      <div class="dash-card pos-card">
+        <div class="card-head">
+          <div class="card-title">🎯 曲順別ランキング</div>
+          <div class="card-meta" id="posMeta">何曲目で来やすいか</div>
+        </div>
+        <div class="pos-controls" id="posTabs" role="tablist" aria-label="M番号選択"></div>
+        <div class="pos-grid" id="posRankingGrid"></div>
+      </div>
+    </section>
+
+    <section class="filter-bar" aria-label="ライブ履歴の絞り込み">
+      <input type="search" class="filter-input" id="searchInput" placeholder="イベント名・会場名・曲名で検索..." aria-label="イベント名・会場名・曲名で検索" />
+      <select class="filter-select" id="statusFilter" aria-label="実施済・予定で絞り込み">
+        <option value="">すべて（実施済・予定）</option>
+        <option value="past">実施済</option>
+        <option value="upcoming">予定</option>
+      </select>
+      <select class="filter-select" id="monthFilter" aria-label="月で絞り込み">
+        <option value="">すべての月</option>
+      </select>
+      <label class="filter-check">
+        <input type="checkbox" id="attendedOnlyFilter" />
+        <span>参戦済のみ</span>
+      </label>
+      <button type="button" class="back-btn" id="resetFilter">リセット</button>
+    </section>
+
+    <div class="toolbar-meta">
+      <div class="count-label" id="resultCount">0件表示</div>
+      <div class="io-tools" aria-label="アーカイブデータ操作">
+        <button type="button" class="io-btn" id="exportJsonBtn">JSON書き出し</button>
+        <button type="button" class="io-btn" id="importJsonBtn">JSON読み込み</button>
+        <button type="button" class="io-btn" id="resetStorageBtn">初期データに戻す</button>
+        <input type="file" id="importFileInput" accept="application/json" style="display:none;" />
+      </div>
+    </div>
+
+    <section class="archive-table-wrap" aria-label="過去のライブ履歴一覧">
+      <table class="archive-table">
+        <thead>
+          <tr>
+            <th style="width:52px;text-align:center;">参戦</th>
+            <th>日付</th>
+            <th>区分</th>
+            <th>イベント名</th>
+            <th>会場</th>
+            <th>セットリスト</th>
+            <th style="text-align:right;">曲数</th>
+          </tr>
+        </thead>
+        <tbody id="archiveTbody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <strong>未完成パズル 非公式ファンページ</strong>（管理人：<a href="https://x.com/HinanoAo" target="_blank" rel="noopener noreferrer">@HinanoAo</a>）<br />
+    <span id="lastUpdatedFooter">最終更新日：2026-12-24</span><br />
+    当サイトはファン個人による非公式のサイトです。画像・ロゴ・楽曲等の権利は各権利者に帰属します。
+  </footer>
+
+  <nav class="bottom-nav" aria-label="下部ナビゲーション">
+    <a class="bottom-btn" href="Home.html"><span>🏠</span><span>ホーム</span></a>
+    <a class="bottom-btn" href="Members.html"><span>👥</span><span>メンバー</span></a>
+    <a class="bottom-btn" href="Call.html"><span>📣</span><span>コール表</span></a>
+    <a class="bottom-btn" href="Game.html"><span>🎮</span><span>ゲーム</span></a>
+    <a class="bottom-btn is-active" href="LiveArchive.html"><span>📝</span><span>Archive</span></a>
+  </nav>
+
+  <script>
+    const ARCHIVE_STORAGE_KEY = 'mikapa_live_archive_v2';
+    const ATTENDED_STORAGE_KEY = 'mikapa_attended_all_v1';
+    const LEGACY_ATTENDED_2026_KEY = 'mikapa_attended_2026_v1';
+    const LAST_UPDATED = '2026-12-24';
+
+    // 本番公開URLが決まっている場合のみ設定（未設定なら本番環境では location.href を自動使用）
+    const PUBLIC_ARCHIVE_URL = '';
+
+    document.getElementById('lastUpdatedBadge').textContent = `🕒 最終更新日：${LAST_UPDATED}`;
+    document.getElementById('lastUpdatedFooter').textContent = `最終更新日：${LAST_UPDATED}`;
+
+    const SONG_CALL_IDS = {
+      '未完成パズル': 'mikansei-puzzle',
+      'トキメキメーター': 'tokimeki-meter',
+      'マエムキポテン': 'maemuki-poten',
+      '恋の神様にご用心': 'koi-no-kamisama',
+      '好きだよ、気づいて': 'sukidayo-kizuite',
+      'Dawn Break': 'dawn-break'
+    };
+
+    const VENUE_ALIASES = {
+      '新宿Zirco（Zirco Tokyo）': 'Zirco Tokyo',
+      '渋谷VIDENT': 'SHIBUYA VIDENT',
+      'GRIT at Shibuya': 'GRIT at SHIBUYA',
+      'Shibuya DESEO': 'SHIBUYA DESEO'
+    };
+
+    const DEFAULT_LIVE_ARCHIVE = [
+      {"id":"2026-06-21-nijiiro-fes-19","date":"2026-06-21","title":"虹色フェス vol.19","venue":"新宿ReNY","area":"新宿","status":"past","setlist":["トキメキメーター","マエムキポテン","恋の神様にご用心","未完成パズル"],"encore":[]},
+      {"id":"2026-07-12-live","date":"2026-07-12","title":"未完成パズル お披露目ライブ","venue":"Viblue EBISU","area":"恵比寿","status":"past","setlist":["トキメキメーター","マエムキポテン","恋の神様にご用心","Dawn Break","頑張って","トキメキメーター","好きだよ、気づいて","未完成パズル"],"encore":[]},
+      {"id":"2026-07-14-2man-live","date":"2026-07-14","title":"泡沫祭 2MAN LIVE","venue":"Studio Freedom","area":"渋谷","status":"past","setlist":[],"encore":[]},
+      {"id":"2026-07-17-live","date":"2026-07-17","title":"てんしめし！定期公演","venue":"DESEOmini","area":"渋谷","status":"past","setlist":[],"encore":[]},
+      {"id":"2026-07-18-vol-58","date":"2026-07-18","title":"アイドル道場 Vol. 58","venue":"SHIBUYA VIDENT","area":"渋谷","status":"past","setlist":[],"encore":[]},
+      {"id":"2026-07-19-blaze-stadium","date":"2026-07-19","title":"BLAZE STADIUM","venue":"BLAZE GOTANDA","area":"五反田","status":"past","setlist":["トキメキメーター","好きだよ、気づいて","Dawn Break","恋の神様にご用心","マエムキポテン","未完成パズル"],"encore":[]},
+      {"id":"2026-07-25-live","date":"2026-07-25","title":"ガルデラ道場","venue":"歌舞伎町ファーストステージ","area":"新宿","status":"past","setlist":["トキメキメーター","恋の神様にご用心","マエムキポテン","未完成パズル","好きだよ、気づいて"],"encore":[]},
+      {"id":"2026-07-26-tokyo-girls-girls-6th-annivers","date":"2026-07-26","title":"TOKYO GIRLS GIRLS ~ 6th Anniversary day3 ~","venue":"品川インターシティホール","area":"品川","status":"past","setlist":[],"encore":[]},
+      {"id":"2026-08-01-plumlive-122","date":"2026-08-01","title":"PLUMLIVE #122","venue":"SHIBUYA VIDENT","area":"渋谷","status":"past","setlist":[],"encore":[]},
+      {"id":"2026-08-02-2026","date":"2026-08-02","title":"立花咲希生誕祭2026","venue":"SHIBUYA DAIA","area":"渋谷","status":"past","setlist":[],"encore":[]},
+      {"id":"2026-08-05-vol-61","date":"2026-08-05","title":"アイドル道場 Vol. 61","venue":"SHIBUYA VIDENT","area":"渋谷","status":"past","setlist":[],"encore":[]},
+      {"id":"2026-08-08-day1","date":"2026-08-08","title":"アイドル道場-真夏ノ音祭- DAY1","venue":"歌舞伎町タワーステージ","area":"新宿","status":"past","setlist":[],"encore":[]},
+      {"id":"2026-08-09-day2","date":"2026-08-09","title":"アイドル道場-真夏ノ音祭- DAY2","venue":"歌舞伎町タワーFIRST STAGE","area":"新宿","status":"past","setlist":["未完成パズル","Dawn Break","トキメキメーター","好きだよ、気づいて"],"encore":[]},
+      {"id":"2026-08-11-glow-idol","date":"2026-08-11","title":"GLOW IDOL！","venue":"SHIBUYA RING","area":"渋谷","status":"past","setlist":[],"encore":[]},
+      {"id":"2026-08-12-live","date":"2026-08-12","title":"アイドル道場 -お盆ライブ ライブ-","venue":"Zirco Tokyo","area":"新宿","status":"past","setlist":[],"encore":[]},
+      {"id":"2026-08-14-rock-field-ultra-live-in-summe","date":"2026-08-14","title":"rock field ULTRA LIVE in 上野 SUMMER2026","venue":"上野恩賜公園野外ステージ","area":"上野","status":"past","setlist":["トキメキメーター","マエムキポテン","未完成パズル","好きだよ、気づいて"],"encore":[]},
+      {"id":"2026-08-15-jam-expo-2026-showroom","date":"2026-08-15","title":"@JAM EXPO 2026 横アリ出ちゃいまSHOWROOM最終審査","venue":"横浜みなとみらいブロンテ","area":"横浜","status":"past","setlist":["トキメキメーター","Dawn Break","未完成パズル"],"encore":[]},
+      {"id":"2026-08-16-kawaii-party-free","date":"2026-08-16","title":"KAWAII PARTY FREE!!","venue":"ステラボール","area":"品川","status":"past","setlist":[],"encore":[]},
+      {"id":"2026-08-18-en","date":"2026-08-18","title":"【eN】主催公演","venue":"DESEOmini","area":"渋谷","status":"past","setlist":[],"encore":[]},
+      {"id":"2026-08-21-2026","date":"2026-08-21","title":"ドラゴン クイーンズ フェスティバル -木曽三川アイドル夏祭り2026","venue":"木曽三川エリア（3日間開催の1日目）","area":"未記載","status":"past","setlist":[],"encore":[]},
+      {"id":"2026-08-22","date":"2026-08-22","title":"ドラゴン クイーンズ フェスティバル -木曽三川アイドル夏祭り2026","venue":"木曽三川エリア（3日間開催の2日目）","area":"未記載","status":"past","stages":[{"label":"1回目(クイーンステージ)","setlist":[],"encore":[]},{"label":"2回目(ドラゴンステージ)","setlist":["恋の神様にご用心","マエムキポテン","トキメキメーター"],"encore":[]}]},
+      {"id":"2026-08-23-2026","date":"2026-08-23","title":"ドラゴン クイーンズ フェスティバル -木曽三川アイドル夏祭り2026","venue":"木曽三川エリア（3日間開催の3日目）","area":"未記載","status":"past","label":"揖斐川ステージ","setlist":["トキメキメーター","好きだよ、気づいて","Dawn Break","未完成パズル"],"encore":[]},
+      {"id":"2026-08-26-02","date":"2026-08-26","title":"おさとうふぇす 02","venue":"シアターマーキュリー新宿","area":"新宿","status":"past","setlist":[],"encore":[]},
+      {"id":"2026-08-29-jam-expo-2026-supported-by-up-","date":"2026-08-29","title":"@JAM EXPO 2026 supported by UP-T","venue":"横浜アリーナ","area":"横浜","status":"past","setlist":["好きだよ、気づいて","Dawn Break","未完成パズル"],"encore":[]},
+      {"id":"2026-08-30-pop-crush-day2","date":"2026-08-30","title":"POP CRUSH DAY2","venue":"SHIBUYA VIDENT","area":"渋谷","status":"past","setlist":[],"encore":[]},
+      {"id":"2026-09-10-sync-festa","date":"2026-09-10","title":"SYNC FESTA","venue":"Zirco Tokyo","area":"新宿","status":"past","setlist":["未完成パズル","トキメキメーター","マエムキポテン","好きだよ、気づいて"],"encore":[]},
+      {"id":"2026-09-12-live","date":"2026-09-12","title":"アイドル道場-歌舞伎町サーキット-","venue":"新宿歌舞伎町エリア（サーキット公演）","area":"新宿","status":"past","setlist":["トキメキメーター","恋の神様にご用心","未完成パズル","Dawn Break"],"encore":[]},
+      {"id":"2026-09-13-live-2","date":"2026-09-13","title":"羽魔あいむ生誕祭『甘毒♡救済症候群』","venue":"unravel tokyo","area":"渋谷","status":"past","setlist":[],"encore":[]},
+      {"id":"2026-09-19-selene-stadium","date":"2026-09-19","title":"SELENE STADIUM","venue":"白金高輪SELENE b2","area":"白金高輪","status":"past","setlist":[],"encore":[]},
+      {"id":"2026-09-20-presents-girls-circuit-live","date":"2026-09-20","title":"ラジオ大阪Presents GIRLS CIRCUIT LIVE","venue":"池袋リヴォイス","area":"池袋","status":"past","setlist":[],"encore":[]},
+      {"id":"2026-09-20-plumlive-126","date":"2026-09-20","title":"PLUMLIVE #126","venue":"新宿Zirco（Zirco Tokyo）","area":"新宿","status":"past","setlist":[],"encore":[]},
+      {"id":"2026-09-26-vol-66","date":"2026-09-26","title":"アイドル道場 Vol.66","venue":"SHIBUYA VIDENT","area":"渋谷","status":"past","setlist":[],"encore":[]},
+      {"id":"2026-09-27-icfg-vol-29","date":"2026-09-27","title":"ICFG〜偶像文化推し娘〜 vol.29","venue":"渋谷VIDENT","area":"渋谷","status":"past","setlist":["恋の神様にご用心","マエムキポテン","Dawn Break","好きだよ、気づいて"],"encore":[]},
+      {"id":"2026-10-01-vol-67","date":"2026-10-01","title":"アイドル道場 Vol.67","venue":"SHIBUYA VIDENT","area":"渋谷","status":"past","setlist":["好きだよ、気づいて","Dawn Break","トキメキメーター","マエムキポテン","未完成パズル"],"encore":[]},
+      {"id":"2026-10-03-pop-crush-morninglive","date":"2026-10-03","title":"POP CRUSH-MORNINGLIVE-","venue":"GRIT at SHIBUYA","area":"渋谷","status":"past","setlist":[],"encore":[]},
+      {"id":"2026-10-04-girls-fantasia-vol-3","date":"2026-10-04","title":"GIRLS FANTASIA vol.3","venue":"渋谷club asia","area":"渋谷","status":"past","setlist":[],"encore":[]},
+      {"id":"2026-10-07-plumlive-127","date":"2026-10-07","title":"PLUMLIVE #127","venue":"新宿Zirco（Zirco Tokyo）","area":"新宿","status":"past","setlist":["トキメキメーター","マエムキポテン","Dawn Break","未完成パズル"],"encore":[]},
+      {"id":"2026-10-10-tokyo-girls-girls-extra","date":"2026-10-10","title":"TOKYO GIRLS GIRLS extra!!","venue":"白金高輪SELENE b2","area":"白金高輪","status":"past","setlist":["好きだよ、気づいて","恋の神様にご用心","マエムキポテン","未完成パズル"],"encore":[]},
+      {"id":"2026-10-11-live","date":"2026-10-11","title":"未完成パズル無銭単独ライブ","venue":"GRIT at Shibuya","area":"渋谷","status":"past","setlist":[],"encore":[]},
+      {"id":"2026-10-17-idol-reine-vol-12","date":"2026-10-17","title":"IDOL REINE vol.12","venue":"新宿APEXIA","area":"新宿","status":"past","setlist":["恋の神様にご用心","トキメキメーター","Dawn Break","好きだよ、気づいて"],"encore":[]},
+      {"id":"2026-10-24-vol-69-pre-halloween-live","date":"2026-10-24","title":"アイドル道場 Vol. 69 -Pre Halloween Live-","venue":"SHIBUYA VIDENT","area":"渋谷","status":"past","setlist":["トキメキメーター","マエムキポテン","好きだよ、気づいて","Dawn Break"],"encore":[]},
+      {"id":"2026-10-31-plumlive-129-halloween-special","date":"2026-10-31","title":"PLUMLIVE #129 -Halloween Special Live-","venue":"Zirco Tokyo","area":"新宿","status":"past","setlist":["好きだよ、気づいて","恋の神様にご用心","マエムキポテン","未完成パズル"],"encore":[]},
+      {"id":"2026-11-01-pop-crush-morninglive","date":"2026-11-01","title":"POP CRUSH-MORNINGLIVE-","venue":"GRIT at SHIBUYA","area":"渋谷","status":"past","setlist":[],"encore":[]},
+      {"id":"2026-11-02-plumlive-130","date":"2026-11-02","title":"PLUMLIVE #130","venue":"Zirco Tokyo","area":"新宿","status":"past","setlist":["未完成パズル","マエムキポテン","トキメキメーター","好きだよ、気づいて"],"encore":[]},
+      {"id":"2026-11-04-girl-sbomb","date":"2026-11-04","title":"Girl’sBomb!! - 秋の感謝祭 -","venue":"EX THEATER ROPPONGI","area":"六本木","status":"past","setlist":["未完成パズル","マエムキポテン","恋の神様にご用心","トキメキメーター"],"encore":[]},
+      {"id":"2026-11-07-vol-71","date":"2026-11-07","title":"アイドル道場 Vol. 71","venue":"SHIBUYA VIDENT","area":"渋谷","status":"past","setlist":["好きだよ、気づいて","恋の神様にご用心","Dawn Break","トキメキメーター"],"encore":[]},
+      {"id":"2026-11-08-vol-72","date":"2026-11-08","title":"アイドル道場 Vol. 72","venue":"SHIBUYA VIDENT","area":"渋谷","status":"past","setlist":["Dawn Break","好きだよ、気づいて","トキメキメーター","未完成パズル"],"encore":[]},
+      {"id":"2026-11-12-chapter11","date":"2026-11-12","title":"あいらんど Chapter11","venue":"新宿ReNY","area":"新宿","status":"past","setlist":["トキメキメーター","マエムキポテン","Dawn Break","好きだよ、気づいて"],"encore":[]},
+      {"id":"2026-11-14-tif-2026","date":"2026-11-14","title":"TIF学園「学園祭2026 秋」","venue":"ベルサール渋谷ガーデン","area":"渋谷","status":"past","setlist":["好きだよ、気づいて","トキメキメーター","Dawn Break","未完成パズル"],"encore":[]},
+      {"id":"2026-11-15-plumlive-131","date":"2026-11-15","title":"PLUMLIVE #131","venue":"Zirco Tokyo","area":"新宿","status":"past","setlist":[],"encore":[]},
+      {"id":"2026-11-16-live","date":"2026-11-16","title":"泡沫祭","venue":"GRIT at Shibuya","area":"渋谷","status":"past","setlist":["トキメキメーター","マエムキポテン","恋の神様にご用心","Dawn Break","好きだよ、気づいて","未完成パズル"],"encore":[]},
+      {"id":"2026-11-18-tokyo-girls-girls-extra","date":"2026-11-18","title":"TOKYO GIRLS GIRLS extra!!","venue":"ステラボール","area":"品川","status":"past","setlist":["恋の神様にご用心","マエムキポテン","Dawn Break","好きだよ、気づいて"],"encore":[]},
+      {"id":"2026-11-21-gotanda","date":"2026-11-21","title":"ネクストカルチャーズGOTANDAサーキット","venue":"GOTANDA G3","area":"未記載","status":"past","setlist":[],"encore":[]},
+      {"id":"2026-11-23-idol-scene","date":"2026-11-23","title":"IDOL SCENE","venue":"SHIBUYA RING","area":"渋谷","status":"past","setlist":["Dawn Break","恋の神様にご用心","好きだよ、気づいて"],"encore":[]},
+      {"id":"2026-11-23-plumlive-132","date":"2026-11-23","title":"PLUMLIVE #132","venue":"Zirco Tokyo","area":"新宿","status":"past","setlist":[],"encore":[]},
+      {"id":"2026-11-24-chapter13","date":"2026-11-24","title":"あいらんど Chapter13","venue":"SHIBUYA VIDENT","area":"渋谷","status":"past","setlist":["好きだよ、気づいて","恋の神様にご用心","Dawn Break","トキメキメーター"],"encore":[]},
+      {"id":"2026-11-27-vol-73","date":"2026-11-27","title":"アイドル道場 Vol. 73","venue":"SHIBUYA VIDENT","area":"渋谷","status":"past","setlist":["トキメキメーター","マエムキポテン","好きだよ、気づいて","未完成パズル"],"encore":[]},
+      {"id":"2026-11-29-live","date":"2026-11-29","title":"エクスクラメーション!!!","venue":"SHIBUYA VIDENT","area":"渋谷","status":"past","setlist":["恋の神様にご用心","トキメキメーター","未完成パズル","マエムキポテン"],"encore":[]},
+      {"id":"2026-12-01-sophi-la-mode-three-la-mode","date":"2026-12-01","title":"Sophià la Mode定期公演『Three à la Mode』","venue":"SHIBUYA DESEO","area":"渋谷","status":"past","setlist":["トキメキメーター","恋の神様にご用心","マエムキポテン","Dawn Break","好きだよ、気づいて","未完成パズル"],"encore":[]},
+      {"id":"2026-12-04-puzzmate-vol-1","date":"2026-12-04","title":"PuzzMate！ Vol.1","venue":"GRIT at Shibuya","area":"渋谷","status":"past","stages":[{"label":"1回目","setlist":["トキメキメーター","好きだよ、気づいて","未完成パズル"],"encore":[]},{"label":"2回目","setlist":["マエムキポテン","恋の神様にご用心","未完成パズル","頑張って","Dawn Break","好きだよ、気づいて"],"encore":[]}]},
+      {"id":"2026-12-05-plumlive-133","date":"2026-12-05","title":"PLUMLIVE #133","venue":"Zirco Tokyo","area":"新宿","status":"past","setlist":[],"encore":[]},
+      {"id":"2026-12-06-selene-princess-85","date":"2026-12-06","title":"「SELENE PRINCESS」#85","venue":"白金高輪SELENE b2","area":"白金高輪","status":"past","setlist":["トキメキメーター","恋の神様にご用心","マエムキポテン","Dawn Break","未完成パズル"],"encore":[]},
+      {"id":"2026-12-12-vol-75","date":"2026-12-12","title":"アイドル道場 Vol. 75","venue":"SHIBUYA VIDENT","area":"渋谷","status":"past","setlist":[],"encore":[]},
+      {"id":"2026-12-13-new-story","date":"2026-12-13","title":"new story","venue":"BLAZE GOTANDA","area":"五反田","status":"past","setlist":[],"encore":[]},
+      {"id":"2026-12-17-plumlive-134","date":"2026-12-17","title":"PLUMLIVE #134","venue":"SHIBUYA VIDENT","area":"渋谷","status":"past","setlist":["トキメキメーター","恋の神様にご用心","好きだよ、気づいて","未完成パズル"],"encore":[]},
+      {"id":"2026-12-19-pop-crush-xmas-1","date":"2026-12-19","title":"POP CRUSH -Xmas直前ライブ- 其の1","venue":"GOTANDA G3","area":"五反田","status":"past","setlist":["未完成パズル","マエムキポテン","Dawn Break","好きだよ、気づいて"],"encore":[]},
+      {"id":"2026-12-20-plumlive-135","date":"2026-12-20","title":"PLUMLIVE #135","venue":"Zirco Tokyo","area":"新宿","status":"past","setlist":["好きだよ、気づいて","トキメキメーター","Dawn Break","未完成パズル"],"encore":[]},
+      {"id":"2026-12-22-sync-fes","date":"2026-12-22","title":"SYNC FES","venue":"Shibuya DESEO","area":"渋谷","status":"past","setlist":["トキメキメーター","恋の神様にご用心","マエムキポテン","Dawn Break","好きだよ、気づいて","未完成パズル"],"encore":[]},
+      {"id":"2026-12-25-appare-christmas2026","date":"2026-12-25","title":"Appare!CHRISTMAS2026","venue":"品川インターシティホール","area":"品川","status":"upcoming","setlist":["恋の神様にご用心","好きだよ、気づいて","マエムキポテン","未完成パズル"],"encore":[]},
+      {"id":"2026-12-26-pop-crush-1","date":"2026-12-26","title":"POP CRUSH -1日遅れのクリスマスライブ-","venue":"SHIBUYA VIDENT","area":"渋谷","status":"upcoming","setlist":["恋の神様にご用心","好きだよ、気づいて","トキメキメーター","未完成パズル"],"encore":[]},
+      {"id":"2026-12-30-live","date":"2026-12-30","title":"アイドル道場 -アイドル紅一点歌合戦-","venue":"GOTANDA G7 / G6","area":"五反田","status":"upcoming","setlist":[],"encore":[]}
+    ];
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function normalizeVenueName(venue) {
+      const v = String(venue || '').trim();
+      return VENUE_ALIASES[v] || v || '未記載';
+    }
+
+    // 標準競技ランキング（例：同率1位が2曲なら 1位, 1位, 3位）
+    function rankWithTies(entries) {
+      let prevCount = null;
+      let prevRank = 0;
+      return entries.map(([name, count], idx) => {
+        const rank = count === prevCount ? prevRank : idx + 1;
+        prevCount = count;
+        prevRank = rank;
+        return { rank, name, count };
+      });
+    }
+
+    function loadArchiveData() {
+      try {
+        const raw = localStorage.getItem(ARCHIVE_STORAGE_KEY);
+        if (!raw) return [...DEFAULT_LIVE_ARCHIVE];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [...DEFAULT_LIVE_ARCHIVE];
+      } catch {
+        return [...DEFAULT_LIVE_ARCHIVE];
+      }
+    }
+
+    function saveArchiveData(data) {
+      try { localStorage.setItem(ARCHIVE_STORAGE_KEY, JSON.stringify(data)); } catch {}
+    }
+
+    function loadAttendedIds() {
+      const ids = new Set();
+      try {
+        const rawAll = localStorage.getItem(ATTENDED_STORAGE_KEY);
+        if (rawAll) {
+          const parsedAll = JSON.parse(rawAll);
+          if (Array.isArray(parsedAll)) parsedAll.forEach((id) => ids.add(id));
+        }
+        const rawLegacy = localStorage.getItem(LEGACY_ATTENDED_2026_KEY);
+        if (rawLegacy) {
+          const parsedLegacy = JSON.parse(rawLegacy);
+          if (Array.isArray(parsedLegacy)) parsedLegacy.forEach((id) => ids.add(id));
+        }
+      } catch {}
+      return ids;
+    }
+
+    function saveAttendedIds(set) {
+      try { localStorage.setItem(ATTENDED_STORAGE_KEY, JSON.stringify([...set])); } catch {}
+    }
+
+    let LIVE_ARCHIVE = loadArchiveData();
+    let attendedIds = loadAttendedIds();
+
+    const menuToggle = document.getElementById('menuToggle');
+    const menuDrawer = document.getElementById('menuDrawer');
+    const menuBackdrop = document.getElementById('menuBackdrop');
+
+    function setMenuOpen(isOpen) {
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuDrawer.setAttribute('aria-hidden', String(!isOpen));
+      menuDrawer.classList.toggle('is-open', isOpen);
+      menuBackdrop.classList.toggle('is-open', isOpen);
+    }
+
+    menuToggle.addEventListener('click', () => setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true'));
+    menuBackdrop.addEventListener('click', () => setMenuOpen(false));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenuOpen(false); });
+
+    const TODAY_STR = LAST_UPDATED;
+    function getLiveStatus(live) {
+      if (live.status === 'upcoming' || live.status === 'past') return live.status;
+      return live.date >= TODAY_STR ? 'upcoming' : 'past';
+    }
+    function getYearKey(dateStr) { return String(dateStr || '').slice(0, 4); }
+    function getMonthKey(dateStr) { return String(dateStr || '').slice(0, 7); }
+    function getLiveStages(live) {
+      if (Array.isArray(live.stages) && live.stages.length) {
+        return live.stages.map((stage, idx) => ({
+          label: stage?.label || `${idx + 1}回目`,
+          setlist: Array.isArray(stage?.setlist) ? stage.setlist : [],
+          encore: Array.isArray(stage?.encore) ? stage.encore : []
+        }));
+      }
+      return [{ label: live.label || null, setlist: Array.isArray(live.setlist) ? live.setlist : [], encore: Array.isArray(live.encore) ? live.encore : [] }];
+    }
+    function getAllSongsOfLive(live) {
+      return getLiveStages(live).flatMap((stage) => [...stage.setlist, ...stage.encore]);
+    }
+
+    const myYearSelect = document.getElementById('myYearSelect');
+    const stubYearText = document.getElementById('stubYearText');
+
+    function getAvailableYears() {
+      const years = [...new Set(LIVE_ARCHIVE.map((live) => getYearKey(live.date)).filter((y) => /^\d{4}$/.test(y)))];
+      return years.sort((a, b) => b.localeCompare(a));
+    }
+
+    function populateYearSelect() {
+      const prev = myYearSelect.value;
+      const years = getAvailableYears();
+      myYearSelect.innerHTML = '';
+
+      years.forEach((year) => {
+        const opt = document.createElement('option');
+        opt.value = year;
+        opt.textContent = `${year}年`;
+        myYearSelect.appendChild(opt);
+      });
+
+      const allOpt = document.createElement('option');
+      allOpt.value = 'all';
+      allOpt.textContent = '全期間';
+      myYearSelect.appendChild(allOpt);
+
+      if (prev && (prev === 'all' || years.includes(prev))) {
+        myYearSelect.value = prev;
+      } else if (years.length) {
+        myYearSelect.value = years[0];
+      } else {
+        myYearSelect.value = 'all';
+      }
+    }
+
+    function getSelectedYear() {
+      return myYearSelect.value || 'all';
+    }
+
+    function getSelectedYearLabel() {
+      const y = getSelectedYear();
+      return y === 'all' ? '全期間' : `${y}年`;
+    }
+
+    function getLivesForSelectedYear() {
+      const y = getSelectedYear();
+      if (y === 'all') return [...LIVE_ARCHIVE];
+      return LIVE_ARCHIVE.filter((live) => getYearKey(live.date) === y);
+    }
+
+    function buildAttendanceSummary() {
+      const targetLives = getLivesForSelectedYear();
+      const attendedLives = targetLives.filter((live) => attendedIds.has(live.id));
+
+      const venueMap = new Map();
+      attendedLives.forEach((live) => {
+        const key = normalizeVenueName(live.venue);
+        venueMap.set(key, (venueMap.get(key) || 0) + 1);
+      });
+      const venueRanked = [...venueMap.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ja'));
+      const topVenues = venueRanked.length
+        ? venueRanked.filter(([, c]) => c === venueRanked[0][1])
+        : [];
+
+      const songMap = new Map();
+      let setlistStageCount = 0;
+      attendedLives.forEach((live) => {
+        const songs = getAllSongsOfLive(live);
+        if (songs.length > 0) setlistStageCount += 1;
+        songs.forEach((song) => songMap.set(song, (songMap.get(song) || 0) + 1));
+      });
+      const songEntries = [...songMap.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ja'));
+      const songRanked = rankWithTies(songEntries);
+      const topSongs = songRanked.filter((item) => item.rank <= 5);
+
+      return { totalTarget: targetLives.length, attendedLives, topVenues, topSongs, setlistStageCount };
+    }
+
+    function renderMyAttendanceSummary() {
+      const label = getSelectedYearLabel();
+      stubYearText.textContent = getSelectedYear() === 'all' ? 'ALL' : getSelectedYear();
+      const { totalTarget, attendedLives, topVenues, topSongs, setlistStageCount } = buildAttendanceSummary();
+      const count = attendedLives.length;
+      const rate = totalTarget ? Math.round((count / totalTarget) * 100) : 0;
+
+      document.getElementById('myLiveCount').textContent = `${count}現場`;
+      document.getElementById('myLiveSub').textContent = `${label}全${totalTarget}件中 ${rate}%`;
+      document.getElementById('mySetlistMeta').textContent = `セトリ集計：${setlistStageCount}/${count}公演`;
+
+      const topVenueEl = document.getElementById('myTopVenue');
+      const topVenueSubEl = document.getElementById('myTopVenueSub');
+      if (!topVenues.length) {
+        topVenueEl.textContent = '-';
+        topVenueSubEl.textContent = '一覧でチェックすると集計';
+      } else {
+        const topCount = topVenues[0][1];
+        topVenueEl.textContent = topVenues.map(([name]) => name).join(' / ');
+        topVenueSubEl.textContent = topVenues.length > 1
+          ? `${topCount}回（1位が${topVenues.length}会場）`
+          : `${topCount}回参戦`;
+      }
+
+      const songListEl = document.getElementById('myTopSongs');
+      songListEl.innerHTML = topSongs.length
+        ? topSongs.map((item) => `<li><span class="my-rank-tag">${item.rank}位</span><span>${escapeHtml(item.name)}（${item.count}回）</span></li>`).join('')
+        : '<li>セトリ登録済みの現場をチェックすると集計</li>';
+    }
+
+    function renderDashboard() {
+      const label = getSelectedYearLabel();
+      const sorted = [...getLivesForSelectedYear()].sort((a, b) => b.date.localeCompare(a.date));
+      const totalLives = sorted.length;
+      const pastCount = sorted.filter((l) => getLiveStatus(l) === 'past').length;
+      const upcomingCount = sorted.filter((l) => getLiveStatus(l) === 'upcoming').length;
+
+      document.getElementById('kpiLivesLabel').textContent = `登録ライブ数（${label}）`;
+      document.getElementById('kpiLives').textContent = `${totalLives}件`;
+      document.getElementById('kpiSongsTotal').textContent = `実施済 ${pastCount}件 / 予定 ${upcomingCount}件（月末更新）`;
+      document.getElementById('rankingMeta').textContent = `${label}アーカイブ集計`;
+
+      const counts = new Map();
+      sorted.forEach((live) => getAllSongsOfLive(live).forEach((song) => counts.set(song, (counts.get(song) || 0) + 1)));
+
+      const ranked = rankWithTies([...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ja')));
+      const top6 = ranked.filter((item) => item.rank <= 6);
+
+      const rankingGrid = document.getElementById('rankingGrid');
+      rankingGrid.innerHTML = top6.length
+        ? top6.map((item) => {
+            const topClass = item.rank === 1 ? 'is-top1' : item.rank === 2 ? 'is-top2' : item.rank === 3 ? 'is-top3' : '';
+            const callId = SONG_CALL_IDS[item.name];
+            const href = callId ? `Call.html#${callId}` : 'Call.html';
+            return `<a class="rank-item" href="${href}" title="コール表で確認"><span class="rank-badge ${topClass}">${item.rank}</span><div class="rank-info"><div class="rank-song">${escapeHtml(item.name)}</div><div class="rank-count">${item.count}回披露</div></div><span style="color:var(--muted); font-size:13px;">›</span></a>`;
+          }).join('')
+        : '<div class="empty-state">集計対象のデータがありません。</div>';
+
+      const monthMap = new Map();
+      sorted.forEach((live) => {
+        const mk = getMonthKey(live.date);
+        const songCount = getAllSongsOfLive(live).length;
+        monthMap.set(mk, (monthMap.get(mk) || 0) + (songCount > 0 ? songCount : 1));
+      });
+      renderMonthlyChart([...monthMap.entries()].sort((a, b) => a[0].localeCompare(b[0])));
+      renderPositionRanking(sorted);
+      renderMyAttendanceSummary();
+    }
+
+    let selectedSlotKey = null;
+    function renderPositionRanking(sortedLives) {
+      const tabsEl = document.getElementById('posTabs');
+      const gridEl = document.getElementById('posRankingGrid');
+      const metaEl = document.getElementById('posMeta');
+      const slotMap = new Map();
+      let maxM = 0, maxEn = 0;
+
+      sortedLives.forEach((live) => {
+        getLiveStages(live).forEach((stage) => {
+          if (stage.setlist.length > maxM) maxM = stage.setlist.length;
+          if (stage.encore.length > maxEn) maxEn = stage.encore.length;
+          stage.setlist.forEach((song, idx) => {
+            const key = `M${idx + 1}`;
+            if (!slotMap.has(key)) slotMap.set(key, new Map());
+            slotMap.get(key).set(song, (slotMap.get(key).get(song) || 0) + 1);
+          });
+          stage.encore.forEach((song, idx) => {
+            const key = `En${idx + 1}`;
+            if (!slotMap.has(key)) slotMap.set(key, new Map());
+            slotMap.get(key).set(song, (slotMap.get(key).get(song) || 0) + 1);
+          });
+        });
+      });
+
+      const slots = [];
+      for (let i = 1; i <= maxM; i++) slots.push(`M${i}`);
+      for (let i = 1; i <= maxEn; i++) slots.push(`En${i}`);
+
+      if (!slots.length) {
+        tabsEl.innerHTML = '';
+        gridEl.innerHTML = '<div class="empty-state">集計対象のデータがありません。</div>';
+        return;
+      }
+      if (!selectedSlotKey || !slotMap.has(selectedSlotKey)) selectedSlotKey = slots[0];
+
+      tabsEl.innerHTML = slots.map((key) => `<button type="button" class="pos-tab ${key === selectedSlotKey ? 'is-active' : ''}" role="tab" aria-selected="${key === selectedSlotKey}" data-slot="${key}">${key}</button>`).join('');
+      tabsEl.querySelectorAll('.pos-tab').forEach((btn) => btn.addEventListener('click', () => { selectedSlotKey = btn.dataset.slot; renderPositionRanking(sortedLives); }));
+
+      const counts = slotMap.get(selectedSlotKey) || new Map();
+      const totalAtSlot = [...counts.values()].reduce((a, b) => a + b, 0);
+      const ranked = rankWithTies([...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ja'))).filter((item) => item.rank <= 6);
+      metaEl.textContent = `${selectedSlotKey} 集計（${totalAtSlot}ステージ）`;
+
+      gridEl.innerHTML = ranked.map((item) => {
+        const pct = totalAtSlot ? Math.round((item.count / totalAtSlot) * 100) : 0;
+        const callId = SONG_CALL_IDS[item.name];
+        const href = callId ? `Call.html#${callId}` : 'Call.html';
+        return `<a class="pos-item" href="${href}" title="コール表で確認"><div class="pos-item-top"><div class="pos-song">${item.rank}位. ${escapeHtml(item.name)}</div><div class="pos-rate">${item.count}回 (${pct}%)</div></div><div class="pos-bar-track"><div class="pos-bar-fill" style="width:${pct}%"></div></div></a>`;
+      }).join('');
+    }
+
+    function renderMonthlyChart(months) {
+      const svg = document.getElementById('monthlyChart');
+      const selectedEl = document.getElementById('chartSelected');
+      const rangeEl = document.getElementById('chartRange');
+      if (!months.length) {
+        svg.innerHTML = '<text x="300" y="90" text-anchor="middle" fill="#5a6275" font-size="14">データなし</text>';
+        selectedEl.textContent = '-'; rangeEl.textContent = '-'; return;
+      }
+      const W = 600, H = 175, padL = 38, padR = 24, padT = 18, padB = 32;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const maxVal = Math.max(...months.map(([, v]) => v), 1);
+      const points = months.map(([ym, val], i) => ({
+        ym, val,
+        x: months.length === 1 ? padL + plotW / 2 : padL + (i / (months.length - 1)) * plotW,
+        y: padT + plotH - (val / maxVal) * plotH
+      }));
+      const gridLines = [0, 0.5, 1].map((ratio) => {
+        const y = padT + plotH - ratio * plotH;
+        return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e3e7f2" stroke-width="1" /><text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#5a6275" font-size="11">${Math.round(maxVal * ratio)}</text>`;
+      }).join('');
+      const polylinePoints = points.map((p) => `${p.x},${p.y}`).join(' ');
+      const areaPoints = [`${points[0].x},${padT + plotH}`, ...points.map((p) => `${p.x},${p.y}`), `${points[points.length - 1].x},${padT + plotH}`].join(' ');
+      const dots = points.map((p, i) => `<g class="chart-node" data-idx="${i}" style="cursor:pointer;"><circle cx="${p.x}" cy="${p.y}" r="12" fill="transparent" /><circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#3b5bdb" stroke="#ffffff" stroke-width="2" /><text x="${p.x}" y="${p.y - 9}" text-anchor="middle" fill="#171923" font-size="11" font-weight="800">${p.val}</text><text x="${p.x}" y="${H - 9}" text-anchor="middle" fill="#5a6275" font-size="11">${p.ym.slice(5)}月</text></g>`).join('');
+      svg.innerHTML = `<defs><linearGradient id="archiveArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3b5bdb" stop-opacity="0.22" /><stop offset="100%" stop-color="#3b5bdb" stop-opacity="0.0" /></linearGradient></defs>${gridLines}<polygon points="${areaPoints}" fill="url(#archiveArea)" /><polyline points="${polylinePoints}" fill="none" stroke="#3b5bdb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />${dots}`;
+      const last = points[points.length - 1];
+      selectedEl.textContent = `${last.ym}：${last.val}曲披露`;
+      rangeEl.textContent = `${months[0][0]} 〜 ${months[months.length - 1][0]}`;
+      svg.querySelectorAll('.chart-node').forEach((node) => {
+        const p = points[Number(node.dataset.idx)];
+        const show = () => { selectedEl.textContent = `${p.ym}：${p.val}曲披露`; };
+        node.addEventListener('mouseenter', show); node.addEventListener('click', show);
+      });
+    }
+
+    const searchInput = document.getElementById('searchInput');
+    const statusFilter = document.getElementById('statusFilter');
+    const monthFilter = document.getElementById('monthFilter');
+    const attendedOnlyFilter = document.getElementById('attendedOnlyFilter');
+    const resetFilter = document.getElementById('resetFilter');
+    const archiveTbody = document.getElementById('archiveTbody');
+    const resultCount = document.getElementById('resultCount');
+
+    function populateMonthFilter() {
+      const current = monthFilter.value;
+      const months = [...new Set(getLivesForSelectedYear().map((item) => getMonthKey(item.date)))].sort((a, b) => b.localeCompare(a));
+      monthFilter.innerHTML = '<option value="">すべての月</option>';
+      months.forEach((ym) => {
+        const opt = document.createElement('option');
+        opt.value = ym; opt.textContent = `${ym.replace('-', '年')}月`;
+        if (ym === current) opt.selected = true;
+        monthFilter.appendChild(opt);
+      });
+    }
+
+    function renderSongChip(song, label, isEncore = false) {
+      const callId = SONG_CALL_IDS[song];
+      const cls = `song-chip ${isEncore ? 'chip-en' : ''} ${callId ? 'is-link' : ''}`;
+      const inner = `<span class="chip-m">${escapeHtml(label)}</span><span>${escapeHtml(song)}</span>`;
+      return callId ? `<a class="${cls}" href="Call.html#${callId}" title="コール表で確認">${inner}</a>` : `<span class="${cls}">${inner}</span>`;
+    }
+
+    function renderArchiveList() {
+      const q = searchInput.value.trim().toLowerCase();
+      const selectedMonth = monthFilter.value;
+      const onlyAttended = attendedOnlyFilter.checked;
+
+      const filtered = [...getLivesForSelectedYear()].sort((a, b) => b.date.localeCompare(a.date)).filter((live) => {
+        const st = getLiveStatus(live);
+        if (statusFilter.value && st !== statusFilter.value) return false;
+        if (selectedMonth && getMonthKey(live.date) !== selectedMonth) return false;
+        if (onlyAttended && !attendedIds.has(live.id)) return false;
+        if (!q) return true;
+        return `${live.date} ${live.title} ${live.venue} ${live.label || ''} ${getAllSongsOfLive(live).join(' ')}`.toLowerCase().includes(q);
+      });
+
+      resultCount.textContent = `${filtered.length}件表示`;
+      if (!filtered.length) {
+        archiveTbody.innerHTML = '<tr><td colspan="7" class="empty-state">条件に一致するライブ履歴がありません。</td></tr>';
+        return;
+      }
+
+      archiveTbody.innerHTML = filtered.map((live) => {
+        const isAttended = attendedIds.has(live.id);
+        const stages = getLiveStages(live);
+        const hasMultiStages = Array.isArray(live.stages) && live.stages.length > 1;
+        const showStageLabel = hasMultiStages || Boolean(live.label);
+        let mainTotal = 0, encoreTotal = 0;
+        const chipParts = [];
+        stages.forEach((stage) => {
+          mainTotal += stage.setlist.length; encoreTotal += stage.encore.length;
+          if (showStageLabel && stage.label) chipParts.push(`<span class="stage-divider">${escapeHtml(stage.label)}</span>`);
+          stage.setlist.forEach((song, i) => chipParts.push(renderSongChip(song, `M${i + 1}`, false)));
+          stage.encore.forEach((song, i) => chipParts.push(renderSongChip(song, `En${i + 1}`, true)));
+        });
+        const total = mainTotal + encoreTotal;
+        const chipsHtml = chipParts.length ? chipParts.join('') : '<span style="color:var(--muted); font-size:11.5px;">セトリ未登録</span>';
+        const countText = encoreTotal ? `${mainTotal}+${encoreTotal}曲` : hasMultiStages ? `${total}曲(${stages.length}部)` : `${mainTotal}曲`;
+        const statusBadge = getLiveStatus(live) === 'upcoming' ? '<span class="status-badge is-upcoming">予定</span>' : '<span class="status-badge is-past">実施済</span>';
+
+        return `<tr class="archive-row ${isAttended ? 'is-attended' : ''}">
+          <td class="col-check"><input type="checkbox" class="attend-checkbox" data-id="${escapeHtml(live.id)}" aria-label="${escapeHtml(live.title)}の参戦チェック" ${isAttended ? 'checked' : ''} /></td>
+          <td class="col-date">${escapeHtml(live.date)}</td>
+          <td class="col-status">${statusBadge}</td>
+          <td class="col-title" title="${escapeHtml(live.title)}">${escapeHtml(live.title)}</td>
+          <td class="col-venue" title="${escapeHtml(live.venue)}">${escapeHtml(live.venue)}</td>
+          <td><div class="setlist-inline" title="${escapeHtml(getAllSongsOfLive(live).join(' / '))}">${chipsHtml}</div></td>
+          <td class="col-count" title="全${total}曲">${countText}</td>
+        </tr>`;
+      }).join('');
+
+      archiveTbody.querySelectorAll('.attend-checkbox').forEach((cb) => {
+        cb.addEventListener('change', () => {
+          const id = cb.dataset.id;
+          if (!id) return;
+          if (cb.checked) attendedIds.add(id);
+          else attendedIds.delete(id);
+          saveAttendedIds(attendedIds);
+          renderMyAttendanceSummary();
+          const row = cb.closest('tr');
+          if (row) row.classList.toggle('is-attended', cb.checked);
+          if (attendedOnlyFilter.checked) renderArchiveList();
+        });
+      });
+    }
+
+    myYearSelect.addEventListener('change', () => {
+      monthFilter.value = '';
+      populateMonthFilter();
+      renderDashboard();
+      renderArchiveList();
+    });
+
+    searchInput.addEventListener('input', renderArchiveList);
+    statusFilter.addEventListener('change', renderArchiveList);
+    monthFilter.addEventListener('change', renderArchiveList);
+    attendedOnlyFilter.addEventListener('change', renderArchiveList);
+    resetFilter.addEventListener('click', () => {
+      searchInput.value = ''; statusFilter.value = ''; monthFilter.value = ''; attendedOnlyFilter.checked = false;
+      renderArchiveList();
+    });
+
+    document.getElementById('clearMyAttendanceBtn').addEventListener('click', () => {
+      const targetLives = getLivesForSelectedYear();
+      const targetIds = targetLives.map((live) => live.id).filter((id) => attendedIds.has(id));
+      if (!targetIds.length) return;
+      const label = getSelectedYearLabel();
+      if (!confirm(`${label}の参戦チェック（${targetIds.length}件）をすべて解除しますか？`)) return;
+      targetIds.forEach((id) => attendedIds.delete(id));
+      saveAttendedIds(attendedIds);
+      renderMyAttendanceSummary();
+      renderArchiveList();
+    });
+
+    function getSharePageLink() {
+      const isLocal =
+        location.protocol === 'file:' ||
+        location.hostname === 'localhost' ||
+        location.hostname === '127.0.0.1' ||
+        location.hostname === '';
+
+      if (PUBLIC_ARCHIVE_URL) {
+        return PUBLIC_ARCHIVE_URL;
+      }
+      if (!isLocal && /^https?:$/.test(location.protocol)) {
+        return location.href;
+      }
+      return '（公開後ここにLive ArchiveのURLが入ります）';
+    }
+
+    function buildShareSummaryText() {
+      const selectedYear = getSelectedYear();
+      const label = getSelectedYearLabel();
+      const { attendedLives, topVenues, topSongs } = buildAttendanceSummary();
+      const topVenueText = topVenues.length
+        ? `${topVenues.map(([name]) => name).join(' / ')}（${topVenues[0][1]}回）`
+        : 'なし';
+      const topSongsText = topSongs.length
+        ? topSongs.map((item) => `${item.rank}位.${item.name}(${item.count})`).join(' / ')
+        : 'なし';
+
+      const yearTag = selectedYear === 'all'
+        ? '#僕と未完成パズル'
+        : `#僕と未完成パズルの${selectedYear}`;
+
+      return [
+        `【未完成パズル ${label} 参戦記録】`,
+        `参戦現場数：${attendedLives.length}現場`,
+        `一番多い会場：${topVenueText}`,
+        `よく聴いた曲：${topSongsText}`,
+        `#未完成パズル ${yearTag}`,
+        getSharePageLink()
+      ].join('\n');
+    }
+
+    document.getElementById('shareToXBtn').addEventListener('click', () => {
+      const text = buildShareSummaryText();
+      const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
+      window.open(shareUrl, '_blank', 'noopener,noreferrer');
+    });
+
+    document.getElementById('copyMySummaryBtn').addEventListener('click', async () => {
+      const text = buildShareSummaryText();
+      try {
+        await navigator.clipboard.writeText(text);
+        alert('参戦記録をコピーしました。');
+      } catch {
+        prompt('以下をコピーしてください：', text);
+      }
+    });
+
+    const importFileInput = document.getElementById('importFileInput');
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      const payload = {
+        archive: LIVE_ARCHIVE,
+        attended: [...attendedIds]
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'mikapa-live-archive.json'; a.click(); URL.revokeObjectURL(url);
+    });
+    document.getElementById('importJsonBtn').addEventListener('click', () => importFileInput.click());
+    importFileInput.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        if (Array.isArray(parsed)) {
+          LIVE_ARCHIVE = parsed;
+          saveArchiveData(LIVE_ARCHIVE);
+        } else if (parsed && Array.isArray(parsed.archive)) {
+          LIVE_ARCHIVE = parsed.archive;
+          saveArchiveData(LIVE_ARCHIVE);
+          if (Array.isArray(parsed.attended)) {
+            attendedIds = new Set(parsed.attended);
+            saveAttendedIds(attendedIds);
+          } else if (Array.isArray(parsed.attended_2026)) {
+            attendedIds = new Set(parsed.attended_2026);
+            saveAttendedIds(attendedIds);
+          }
+        } else {
+          throw new Error();
+        }
+        populateYearSelect();
+        populateMonthFilter();
+        renderDashboard();
+        renderArchiveList();
+      } catch { alert('JSONの読み込みに失敗しました。形式を確認してください。'); }
+      finally { importFileInput.value = ''; }
+    });
+    document.getElementById('resetStorageBtn').addEventListener('click', () => {
+      localStorage.removeItem(ARCHIVE_STORAGE_KEY);
+      LIVE_ARCHIVE = [...DEFAULT_LIVE_ARCHIVE];
+      monthFilter.value = '';
+      populateYearSelect();
+      populateMonthFilter();
+      renderDashboard();
+      renderArchiveList();
+    });
+
+    populateYearSelect();
+    populateMonthFilter();
+    renderDashboard();
+    renderArchiveList();
+  </script>
+</body>
+</html>
