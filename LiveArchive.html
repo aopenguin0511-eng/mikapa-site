@@ -89,7 +89,7 @@
     .back-btn, .action-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); font-size: 12.5px; font-weight: 700; color: var(--ink); }
     .back-btn:hover, .action-btn:hover { background: var(--accent-soft); border-color: #bac8ff; color: var(--accent); }
 
-    /* チケット風ヘッダー（ミシン目・半券スタブ） */
+    /* チケット風ヘッダー */
     .ticket-head {
       position: relative;
       display: grid;
@@ -161,7 +161,7 @@
     .line-chart { width: 100%; height: auto; display: block; }
     .chart-tooltip { margin-top: 6px; font-size: 11.5px; color: var(--muted); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
 
-    /* 参戦チェック集計カード（年別プルダウン対応・半券風） */
+    /* 参戦チェック集計カード */
     .my-stats-card {
       grid-column: span 12;
       position: relative;
@@ -169,79 +169,31 @@
       border: 1.5px solid var(--accent);
       border-left: 6px solid var(--accent);
     }
-    .my-title-wrap {
-      display: inline-flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .my-title-wrap { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px; }
     .year-select {
-      height: 32px;
-      padding: 0 10px;
-      border-radius: 8px;
-      border: 1.5px solid var(--accent);
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 12.5px;
-      font-weight: 800;
-      cursor: pointer;
+      height: 32px; padding: 0 10px; border-radius: 8px;
+      border: 1.5px solid var(--accent); background: var(--accent-soft);
+      color: var(--accent); font-size: 12.5px; font-weight: 800; cursor: pointer;
     }
     .my-stats-desc {
-      margin: 0 0 12px;
-      padding: 9px 12px;
-      border-radius: 10px;
-      background: var(--accent-soft);
-      border: 1px dashed #93a8f8;
-      font-size: 12px;
-      color: #24357a;
-      line-height: 1.55;
+      margin: 0 0 12px; padding: 9px 12px; border-radius: 10px;
+      background: var(--accent-soft); border: 1px dashed #93a8f8;
+      font-size: 12px; color: #24357a; line-height: 1.55;
     }
-    .my-stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-    }
-    .my-stat-box {
-      background: var(--surface);
-      border: 1.5px dashed #cbd5e1;
-      border-radius: 12px;
-      padding: 12px 14px;
-      min-width: 0;
-    }
+    .my-stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .my-stat-box { background: var(--surface); border: 1.5px dashed #cbd5e1; border-radius: 12px; padding: 12px 14px; min-width: 0; }
     .my-stat-label { font-size: 10.5px; font-weight: 900; color: var(--ticket-gold); letter-spacing: 0.06em; margin-bottom: 4px; }
     .my-stat-value { font-size: 18px; font-weight: 900; color: var(--ink); line-height: 1.3; word-break: break-word; }
     .my-stat-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
-    .my-song-list {
-      margin: 6px 0 0;
-      padding: 0;
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      font-size: 12px;
-      font-weight: 700;
-    }
+    .my-song-list { margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; }
     .my-song-list li { display: flex; align-items: baseline; gap: 6px; line-height: 1.35; }
-    .my-rank-tag {
-      display: inline-flex; align-items: center; justify-content: center;
-      padding: 1px 6px; border-radius: 4px;
-      background: var(--accent-soft); color: var(--accent);
-      font-size: 10.5px; font-weight: 900; flex-shrink: 0;
-    }
+    .my-rank-tag { display: inline-flex; align-items: center; justify-content: center; padding: 1px 6px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); font-size: 10.5px; font-weight: 900; flex-shrink: 0; }
     .my-actions { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .mini-btn {
-      padding: 6px 11px; border-radius: 8px;
-      background: var(--surface); border: 1px solid var(--line);
-      font-size: 11.5px; font-weight: 800; color: var(--muted);
-    }
+    .mini-btn { padding: 6px 11px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); font-size: 11.5px; font-weight: 800; color: var(--muted); }
     .mini-btn:hover { background: var(--accent-soft); border-color: #bac8ff; color: var(--accent); }
     .mini-btn.is-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
     .mini-btn.is-primary:hover { opacity: 0.92; color: #fff; }
-    .mini-btn.is-x {
-      background: #171923;
-      border-color: #171923;
-      color: #ffffff;
-    }
+    .mini-btn.is-x { background: #171923; border-color: #171923; color: #ffffff; }
     .mini-btn.is-x:hover { opacity: 0.88; color: #ffffff; }
 
     .ranking-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
@@ -281,6 +233,7 @@
 
     .col-check { width: 52px; text-align: center !important; vertical-align: middle !important; }
     .attend-checkbox { width: 19px; height: 19px; accent-color: var(--accent); cursor: pointer; vertical-align: middle; }
+    .attend-label-text { display: none; font-size: 11.5px; font-weight: 800; color: var(--ink); }
 
     .status-badge { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 800; white-space: nowrap; border: 1px solid transparent; }
     .status-badge.is-past { background: #f1f3f5; color: #495057; border-color: #dee2e6; }
@@ -334,6 +287,7 @@
       .kpi-card, .chart-card { grid-column: span 12; }
       .ranking-grid, .my-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
+
     @media (max-width: 680px) {
       .container { padding: 14px 12px 96px; }
       .ticket-head-main { padding: 16px; }
@@ -344,8 +298,114 @@
       .back-btn, .action-btn, .mini-btn, .io-btn { min-height: 38px; }
       .bottom-nav { display: grid; }
       .footer { padding-bottom: 92px; }
-      .archive-table thead th { top: 0; }
-      .archive-table-wrap { max-height: 62vh; }
+
+      /* スマホ：横スクロールなしのカード型アーカイブ */
+      .archive-table-wrap {
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+        overflow: visible;
+        max-height: none;
+      }
+      .archive-table,
+      .archive-table tbody,
+      .archive-table tr,
+      .archive-table td {
+        display: block;
+        width: 100%;
+        min-width: 0;
+      }
+      .archive-table thead { display: none; }
+      .archive-table tbody {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .archive-row {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        grid-template-areas:
+          "check meta count"
+          "title title title"
+          "venue venue venue"
+          "setlist setlist setlist";
+        align-items: center;
+        gap: 6px 8px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--accent);
+        border-radius: var(--radius-md);
+        padding: 11px 12px;
+        box-shadow: var(--shadow);
+      }
+      .archive-row.is-attended {
+        background: #fffbeb;
+        border-color: #fcd34d;
+        border-left-color: var(--ticket-gold);
+      }
+      .archive-row td {
+        padding: 0;
+        border: 0;
+        width: auto;
+        max-width: none;
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+      }
+      .col-check {
+        grid-area: check;
+        width: auto !important;
+        text-align: left !important;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .attend-label-text { display: inline; }
+      .col-date,
+      .col-status {
+        display: inline-flex;
+        align-items: center;
+      }
+      .col-check + .col-date {
+        grid-area: meta;
+        justify-self: start;
+        gap: 6px;
+      }
+      /* グリッド配置を確実に揃えるためラッパー的に扱う */
+      .archive-row > .col-date {
+        grid-area: meta;
+        padding-left: 2px;
+      }
+      .archive-row > .col-status {
+        grid-area: meta;
+        justify-self: end;
+      }
+      .archive-row > .col-count {
+        grid-area: count;
+        text-align: right !important;
+        font-size: 11.5px;
+        color: var(--accent);
+        font-weight: 800;
+      }
+      .archive-row > .col-title {
+        grid-area: title;
+        font-size: 14px;
+        line-height: 1.35;
+      }
+      .archive-row > .col-venue {
+        grid-area: venue;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .archive-row > td:last-child {
+        grid-area: setlist;
+        margin-top: 2px;
+        padding-top: 7px;
+        border-top: 1px dashed var(--line);
+      }
+      .empty-state {
+        border-radius: var(--radius-md);
+      }
     }
   </style>
 </head>
@@ -440,7 +500,6 @@
     </div>
 
     <section class="dashboard" aria-label="ライブ集計ダッシュボード">
-      <!-- 年別プルダウン対応 参戦チェック集計（DB不使用・localStorage保存） -->
       <div class="dash-card my-stats-card" aria-label="自分の参戦集計">
         <div class="card-head">
           <div class="my-title-wrap">
@@ -580,7 +639,6 @@
     const LEGACY_ATTENDED_2026_KEY = 'mikapa_attended_2026_v1';
     const LAST_UPDATED = '2026-12-24';
 
-    // 本番公開URLが決まっている場合のみ設定（未設定なら本番環境では location.href を自動使用）
     const PUBLIC_ARCHIVE_URL = '';
 
     document.getElementById('lastUpdatedBadge').textContent = `🕒 最終更新日：${LAST_UPDATED}`;
@@ -687,7 +745,6 @@
       return VENUE_ALIASES[v] || v || '未記載';
     }
 
-    // 標準競技ランキング（例：同率1位が2曲なら 1位, 1位, 3位）
     function rankWithTies(entries) {
       let prevCount = null;
       let prevRank = 0;
@@ -808,15 +865,11 @@
       }
     }
 
-    function getSelectedYear() {
-      return myYearSelect.value || 'all';
-    }
-
+    function getSelectedYear() { return myYearSelect.value || 'all'; }
     function getSelectedYearLabel() {
       const y = getSelectedYear();
       return y === 'all' ? '全期間' : `${y}年`;
     }
-
     function getLivesForSelectedYear() {
       const y = getSelectedYear();
       if (y === 'all') return [...LIVE_ARCHIVE];
@@ -833,9 +886,7 @@
         venueMap.set(key, (venueMap.get(key) || 0) + 1);
       });
       const venueRanked = [...venueMap.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ja'));
-      const topVenues = venueRanked.length
-        ? venueRanked.filter(([, c]) => c === venueRanked[0][1])
-        : [];
+      const topVenues = venueRanked.length ? venueRanked.filter(([, c]) => c === venueRanked[0][1]) : [];
 
       const songMap = new Map();
       let setlistStageCount = 0;
@@ -870,9 +921,7 @@
       } else {
         const topCount = topVenues[0][1];
         topVenueEl.textContent = topVenues.map(([name]) => name).join(' / ');
-        topVenueSubEl.textContent = topVenues.length > 1
-          ? `${topCount}回（1位が${topVenues.length}会場）`
-          : `${topCount}回参戦`;
+        topVenueSubEl.textContent = topVenues.length > 1 ? `${topCount}回（1位が${topVenues.length}会場）` : `${topCount}回参戦`;
       }
 
       const songListEl = document.getElementById('myTopSongs');
@@ -1072,7 +1121,7 @@
         const statusBadge = getLiveStatus(live) === 'upcoming' ? '<span class="status-badge is-upcoming">予定</span>' : '<span class="status-badge is-past">実施済</span>';
 
         return `<tr class="archive-row ${isAttended ? 'is-attended' : ''}">
-          <td class="col-check"><input type="checkbox" class="attend-checkbox" data-id="${escapeHtml(live.id)}" aria-label="${escapeHtml(live.title)}の参戦チェック" ${isAttended ? 'checked' : ''} /></td>
+          <td class="col-check"><label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" class="attend-checkbox" data-id="${escapeHtml(live.id)}" aria-label="${escapeHtml(live.title)}の参戦チェック" ${isAttended ? 'checked' : ''} /><span class="attend-label-text">参戦</span></label></td>
           <td class="col-date">${escapeHtml(live.date)}</td>
           <td class="col-status">${statusBadge}</td>
           <td class="col-title" title="${escapeHtml(live.title)}">${escapeHtml(live.title)}</td>
@@ -1132,12 +1181,8 @@
         location.hostname === '127.0.0.1' ||
         location.hostname === '';
 
-      if (PUBLIC_ARCHIVE_URL) {
-        return PUBLIC_ARCHIVE_URL;
-      }
-      if (!isLocal && /^https?:$/.test(location.protocol)) {
-        return location.href;
-      }
+      if (PUBLIC_ARCHIVE_URL) return PUBLIC_ARCHIVE_URL;
+      if (!isLocal && /^https?:$/.test(location.protocol)) return location.href;
       return '（公開後ここにLive ArchiveのURLが入ります）';
     }
 
@@ -1152,9 +1197,7 @@
         ? topSongs.map((item) => `${item.rank}位.${item.name}(${item.count})`).join(' / ')
         : 'なし';
 
-      const yearTag = selectedYear === 'all'
-        ? '#僕と未完成パズル'
-        : `#僕と未完成パズルの${selectedYear}`;
+      const yearTag = selectedYear === 'all' ? '#僕と未完成パズル' : `#僕と未完成パズルの${selectedYear}`;
 
       return [
         `【未完成パズル ${label} 参戦記録】`,
@@ -1184,10 +1227,7 @@
 
     const importFileInput = document.getElementById('importFileInput');
     document.getElementById('exportJsonBtn').addEventListener('click', () => {
-      const payload = {
-        archive: LIVE_ARCHIVE,
-        attended: [...attendedIds]
-      };
+      const payload = { archive: LIVE_ARCHIVE, attended: [...attendedIds] };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
