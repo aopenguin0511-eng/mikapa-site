@@ -284,9 +284,9 @@
     .lane-grid { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
     .lane-col { border-right: 2px dashed rgba(255, 255, 255, 0.25); position: relative; }
     .lane-col:last-child { border-right: none; }
-    .road-lines { position: absolute; inset: -40px 0 0 0; background-image: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.14) 0px, rgba(255, 255, 255, 0.14) 20px, transparent 20px, transparent 50px); animation: roadMove 0.55s linear infinite; pointer-events: none; }
+    .road-lines { position: absolute; inset: -40px 0 0 0; background-image: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.14) 0px, rgba(255, 255, 255, 0.14) 20px, transparent 20px, transparent 50px); animation: roadMove 0.49s linear infinite; pointer-events: none; }
     .road-lines.paused { animation-play-state: paused; }
-    .road-lines.rush { animation-duration: 0.30s; }
+    .road-lines.rush { animation-duration: 0.25s; }
     @keyframes roadMove { from { transform: translateY(0); } to { transform: translateY(50px); } }
 
     .lane-warn {
@@ -301,7 +301,7 @@
       padding: 2px 8px;
       border-radius: 999px;
       z-index: 12;
-      animation: blink 0.26s linear infinite;
+      animation: blink 0.24s linear infinite;
       pointer-events: none;
       white-space: nowrap;
     }
@@ -546,8 +546,8 @@
 
         <div class="stats-row">
           <div class="stat-badge">コース: <span id="taikinCourseLabel">定時</span></div>
-          <div class="stat-badge">ライフ: <span id="taikinLives">❤️❤️❤️❤️</span></div>
-          <div class="stat-badge">残り: <span id="taikinDist">1800</span>m</div>
+          <div class="stat-badge">ライフ: <span id="taikinLives">❤️❤️❤️</span></div>
+          <div class="stat-badge">残り: <span id="taikinDist">2400</span>m</div>
           <div class="stat-badge">タイム: <span id="taikinTime">0.0</span>秒</div>
         </div>
 
@@ -570,11 +570,11 @@
             <p id="overlayDesc">
               スマホ：左右スワイプ / レーンタップ / 下の◀▶ボタン<br>
               PC：← → キー（または A / D）<br>
-              ゴール1800m！ライフ0になると【根性mix】で強制残業…
+              ゴール2400m！ライフ0になると【根性mix】で強制残業…
             </p>
             <div class="diff-row" id="taikinDiffBtns">
-              <button type="button" class="chip-btn active" data-diff="normal">定時コース（♡4）</button>
-              <button type="button" class="chip-btn" data-diff="black">ブラック企業（♡3）</button>
+              <button type="button" class="chip-btn active" data-diff="normal">定時コース（♡3）</button>
+              <button type="button" class="chip-btn" data-diff="black">ブラック企業（♡2）</button>
             </div>
             <button class="primary-btn" style="max-width:220px;" id="taikinStartBtn">退勤スタート！</button>
           </div>
@@ -1385,11 +1385,11 @@
     document.getElementById("puzzleShuffleBtn").addEventListener("click", shufflePuzzle);
     renderPuzzle();
 
-    /* ============== GAME 2: 定時退勤ダッシュ！（難易度調整版） ============== */
-    const GOAL_DISTANCE = 1800;
+    /* ============== GAME 2: 定時退勤ダッシュ！（中間調整版） ============== */
+    const GOAL_DISTANCE = 2400;
     const DIFF_CONFIG = {
-      normal: { label: "定時", lives: 4, baseSpeed: 54, fallBase: 175, spawnBase: 1.08, wallRate: 0.12, penalty: 55, warnSec: 0.90 },
-      black:  { label: "ブラック", lives: 3, baseSpeed: 64, fallBase: 215, spawnBase: 0.88, wallRate: 0.24, penalty: 80, warnSec: 0.72 }
+      normal: { label: "定時", lives: 3, baseSpeed: 59, fallBase: 214, spawnBase: 0.90, wallRate: 0.19, penalty: 75, warnSec: 0.74 },
+      black:  { label: "ブラック", lives: 2, baseSpeed: 70, fallBase: 254, spawnBase: 0.73, wallRate: 0.34, penalty: 105, warnSec: 0.58 }
     };
 
     const SVG_ICONS = {
@@ -1437,15 +1437,15 @@
     ];
 
     const CHANT_MILESTONES = [
-      { dist: 1450, text: "36協定絶対順守！", voice: "さぶろくきょうてい、ぜったいじゅんしゅ！" },
-      { dist: 1100, text: "有給消化は当たり前！", voice: "ゆうきゅうしょうかは、あたりまえ！" },
-      { dist: 750,  text: "リモート！フレックス！", voice: "りもーと！ふれっくす！" },
-      { dist: 450,  text: "定時5分前！ラッシュ突入！", voice: "ていじごふんまえ、らっしゅとつにゅう！" },
-      { dist: 200,  text: "賃金アップ！", voice: "ちんぎんあっぷ！" }
+      { dist: 1950, text: "36協定絶対順守！", voice: "さぶろくきょうてい、ぜったいじゅんしゅ！" },
+      { dist: 1480, text: "有給消化は当たり前！", voice: "ゆうきゅうしょうかは、あたりまえ！" },
+      { dist: 1000, text: "リモート！フレックス！", voice: "りもーと！ふれっくす！" },
+      { dist: 600,  text: "定時5分前！ラッシュ突入！", voice: "ていじごふんまえ、らっしゅとつにゅう！" },
+      { dist: 280,  text: "賃金アップ！", voice: "ちんぎんあっぷ！" }
     ];
 
-    let tkDiff = "normal", tkMaxLives = 4;
-    let tkRunning = false, tkLane = 1, tkDist = GOAL_DISTANCE, tkLives = 4, tkElapsed = 0;
+    let tkDiff = "normal", tkMaxLives = 3;
+    let tkRunning = false, tkLane = 1, tkDist = GOAL_DISTANCE, tkLives = 3, tkElapsed = 0;
     let tkInvincible = 0, tkEntities = [], tkWarnings = [], tkRaf = null, tkLastTs = 0;
     let tkSpawnTimer = 0, tkChantIdx = 0, tkLastSafeLane = 1, tkRushTriggered = false;
 
@@ -1501,7 +1501,7 @@
       tkMaxLives = cfg.lives;
       tkRunning = true; tkLane = 1; tkLastSafeLane = 1;
       tkDist = GOAL_DISTANCE; tkLives = tkMaxLives; tkElapsed = 0;
-      tkInvincible = 0; tkSpawnTimer = 0.45; tkChantIdx = 0; tkRushTriggered = false;
+      tkInvincible = 0; tkSpawnTimer = 0.35; tkChantIdx = 0; tkRushTriggered = false;
 
       setLane(1);
       stageEl.classList.remove("konjo-mode");
@@ -1581,13 +1581,13 @@
       const safeLane = safeCandidates[Math.floor(Math.random() * safeCandidates.length)];
       tkLastSafeLane = safeLane;
 
-      const wallChance = cfg.wallRate + progress * 0.14 + (isRush ? 0.06 : 0);
+      const wallChance = cfg.wallRate + progress * 0.20 + (isRush ? 0.09 : 0);
       const lanesToSpawn = Math.random() < wallChance
         ? [0, 1, 2].filter(l => l !== safeLane)
         : [Math.floor(Math.random() * 3)];
 
       lanesToSpawn.forEach((lane, idx) => {
-        const isBoost = idx === 0 && Math.random() < (isRush ? 0.18 : 0.24);
+        const isBoost = idx === 0 && Math.random() < (isRush ? 0.15 : 0.20);
         const roll = Math.random();
         let obs = OBSTACLES[0];
         let stacked = false;
@@ -1595,23 +1595,23 @@
         let phoneShift = false;
 
         if (!isBoost) {
-          if (roll < 0.16 && progress > 0.25) {
+          if (roll < 0.19 && progress > 0.18) {
             obs = OBSTACLES[2];
-            speedMult = 1.25;
-            if (Math.random() < 0.85) {
+            speedMult = 1.37;
+            if (Math.random() < 0.80) {
               spawnTrainWarning(lane, cfg.warnSec);
               return;
             }
-          } else if (roll < 0.45) {
+          } else if (roll < 0.49) {
             obs = OBSTACLES[1];
-            phoneShift = progress > 0.35 && Math.random() < 0.45;
-          } else if (roll < 0.72 && progress > 0.3) {
+            phoneShift = progress > 0.20 || isRush;
+          } else if (roll < 0.75 && progress > 0.25) {
             obs = OBSTACLES[3];
             stacked = true;
           }
         }
 
-        const finalBoost = isBoost && lanesToSpawn.length === 1 ? true : (idx === 0 && Math.random() < 0.14);
+        const finalBoost = isBoost && lanesToSpawn.length === 1 ? true : (idx === 0 && Math.random() < 0.11);
         const el = createEntityEl(lane, -68, obs, finalBoost, stacked);
         tkEntities.push({
           el, lane, y: -68,
@@ -1633,7 +1633,7 @@
 
       const cfg = DIFF_CONFIG[tkDiff];
       const progress = 1 - tkDist / GOAL_DISTANCE;
-      const isRush = tkDist <= 450;
+      const isRush = tkDist <= 600;
 
       if (isRush && !tkRushTriggered) {
         tkRushTriggered = true;
@@ -1641,11 +1641,11 @@
         flashMix("🚨 定時5分前！ラッシュ突入！", true);
       }
 
-      tkDist -= (cfg.baseSpeed + progress * 22 + (isRush ? 10 : 0)) * dt;
+      tkDist -= (cfg.baseSpeed + progress * 29 + (isRush ? 13 : 0)) * dt;
 
       if (tkChantIdx < CHANT_MILESTONES.length && tkDist <= CHANT_MILESTONES[tkChantIdx].dist) {
         const ch = CHANT_MILESTONES[tkChantIdx++];
-        flashMix(`🎤 ${ch.text}`, ch.dist === 450);
+        flashMix(`🎤 ${ch.text}`, ch.dist === 600);
         beep(740, 0.09, "triangle");
         speakCall(ch.voice, 1.3, 1.2);
       }
@@ -1659,7 +1659,7 @@
         w.timer -= dt;
         if (w.timer <= 0) {
           const el = createEntityEl(w.lane, -68, OBSTACLES[2], false, false);
-          tkEntities.push({ el, lane: w.lane, y: -68, isBoost: false, stacked: false, speedMult: 1.28, phoneShift: false, shifted: true, hit: false });
+          tkEntities.push({ el, lane: w.lane, y: -68, isBoost: false, stacked: false, speedMult: 1.42, phoneShift: false, shifted: true, hit: false });
           w.el.remove();
           tkWarnings.splice(i, 1);
         }
@@ -1667,13 +1667,13 @@
 
       if ((tkSpawnTimer -= dt) <= 0) {
         spawnEntity(progress, isRush);
-        const minInterval = tkDiff === "black" ? 0.54 : 0.68;
-        tkSpawnTimer = Math.max(minInterval, cfg.spawnBase - progress * 0.28 - (isRush ? 0.05 : 0));
+        const minInterval = tkDiff === "black" ? 0.41 : 0.52;
+        tkSpawnTimer = Math.max(minInterval, cfg.spawnBase - progress * 0.31 - (isRush ? 0.06 : 0));
       }
 
       for (let i = tkEntities.length - 1; i >= 0; i--) {
         const ent = tkEntities[i];
-        const fallSpeed = (cfg.fallBase + progress * 105 + (isRush ? 28 : 0)) * ent.speedMult;
+        const fallSpeed = (cfg.fallBase + progress * 148 + (isRush ? 42 : 0)) * ent.speedMult;
         ent.y += fallSpeed * dt;
 
         if (ent.phoneShift && !ent.shifted && ent.y > 55) {
@@ -1689,13 +1689,13 @@
 
         ent.el.style.top = `${ent.y}px`;
 
-        const hitTop = ent.stacked ? 215 : 262;
-        const hitBottom = 330;
+        const hitTop = ent.stacked ? 212 : 260;
+        const hitBottom = 332;
         if (!ent.hit && ent.lane === tkLane && ent.y > hitTop && ent.y < hitBottom) {
           ent.hit = true;
           if (ent.isBoost) {
-            tkDist = Math.max(0, tkDist - 180);
-            flashMix("⚡ 賃金アップ！-180m");
+            tkDist = Math.max(0, tkDist - 140);
+            flashMix("⚡ 賃金アップ！-140m");
             beep(880, 0.1, "triangle");
             ent.el.remove();
             tkEntities.splice(i, 1);
@@ -1703,7 +1703,7 @@
           } else if (tkInvincible <= 0) {
             tkLives--;
             tkDist = Math.min(GOAL_DISTANCE, tkDist + cfg.penalty);
-            tkInvincible = 1.2;
+            tkInvincible = 1.0;
             playerEl.classList.add("invincible");
             flashMix(`💥 引き止められた！+${cfg.penalty}m`, true);
             beep(210, 0.16, "sawtooth");
