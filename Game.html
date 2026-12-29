@@ -403,8 +403,7 @@
     .you-tag { background: #0284c7; color: #fff; font-size: 10px; padding: 1px 6px; border-radius: 999px; margin-left: 6px; vertical-align: middle; }
     .gap-text { font-size: 12px; color: #475569; display: inline; margin-left: 4px; font-weight: 700; }
     .my-standing { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 9px 12px; font-size: 12px; font-weight: 800; color: #1e3a8a; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .modal-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 8px; }
-    .reset-btn { border: 1px solid #fecaca; background: #fef2f2; color: #b91c1c; font-size: 12px; font-weight: 800; padding: 10px 6px; min-height: 42px; border-radius: 10px; cursor: pointer; }
+    .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
 
     .submit-score-box { background: linear-gradient(135deg, #fef9c3, #e0f2fe); border: 1px solid #7dd3fc; border-radius: 14px; padding: 14px; text-align: center; margin-bottom: 12px; }
     .submit-game-name { font-size: 12px; font-weight: 800; color: #0369a1; margin-bottom: 4px; }
@@ -681,7 +680,6 @@
       <div class="modal-actions">
         <button class="share-btn" id="copyShareBtn">📋 コピー</button>
         <a class="share-btn x-post" id="tweetShareBtn" href="#" target="_blank" rel="noopener noreferrer">𝕏 でポスト</a>
-        <button class="reset-btn" id="localResetBtn">リセット</button>
       </div>
     </div>
   </div>
@@ -727,13 +725,13 @@
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
-  apiKey: "AIzaSyBgHshr_m79lFPpFCZSMRpZac35iWXiejk",
-  authDomain: "mikapa-site.firebaseapp.com",
-  projectId: "mikapa-site",
-  storageBucket: "mikapa-site.firebasestorage.app",
-  messagingSenderId: "601869537650",
-  appId: "1:601869537650:web:2b040c56fac25cf6ad4deb",
-  measurementId: "G-9QEEEN8QRL"
+      apiKey: "AIzaSyBgHshr_m79lFPpFCZSMRpZac35iWXiejk",
+      authDomain: "mikapa-site.firebaseapp.com",
+      projectId: "mikapa-site",
+      storageBucket: "mikapa-site.firebasestorage.app",
+      messagingSenderId: "601869537650",
+      appId: "1:601869537650:web:2b040c56fac25cf6ad4deb",
+      measurementId: "G-9QEEEN8QRL"
     };
 
     window.onlineRank = { ready: false, uid: null, data: { puzzle: [], taikin: [], nerima: [] }, submitScore: async () => false };
@@ -1180,26 +1178,6 @@
     document.getElementById("copyShareBtn").addEventListener("click", () => {
       const course = currentRankTab === "taikin" ? lastCourses.taikin : null;
       copyText(buildShareText(currentRankTab, false, course));
-    });
-
-    let resetConfirm = false;
-    document.getElementById("localResetBtn").addEventListener("click", (e) => {
-      if (!resetConfirm) {
-        resetConfirm = true;
-        e.target.textContent = "もう一度で確定";
-        setTimeout(() => { resetConfirm = false; e.target.textContent = "リセット"; }, 3000);
-        return;
-      }
-      localStorage.removeItem(LS_KEYS.puzzle);
-      localStorage.removeItem(LS_KEYS.taikin);
-      localStorage.removeItem(LS_KEYS.nerima);
-      localStorage.removeItem(LS_KEYS.records);
-      lastScores.puzzle = lastScores.taikin = lastScores.nerima = null;
-      resetConfirm = false;
-      e.target.textContent = "リセット";
-      updateBestDisplays();
-      window.renderRanking();
-      showToast("ローカル記録をリセットしました");
     });
 
     /* ============== GAME 1: 3x3 スライドパズル（秒数競争＆3絵柄） ============== */
@@ -1829,3 +1807,6 @@
   </script>
 </body>
 </html>
+```[cite: 10]
+
+GitHub の `Game.html` にそのまま貼り付けてコミットすれば反映されます[cite: 10]。
